@@ -1,0 +1,2982 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HCAKA — Global Short-Form Video</title>
+  <!-- HCAKA Custom SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='borderGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2300E5FF'/%3E%3Cstop offset='50%25' stop-color='%236366F1'/%3E%3Cstop offset='100%25' stop-color='%23FF1E7A'/%3E%3C/linearGradient%3E%3ClinearGradient id='crownGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23FFF099'/%3E%3Cstop offset='45%25' stop-color='%23F59E0B'/%3E%3Cstop offset='100%25' stop-color='%23B45309'/%3E%3C/linearGradient%3E%3ClinearGradient id='ringGrad' x1='0%25' y1='50%25' x2='100%25' y2='50%25'%3E%3Cstop offset='0%25' stop-color='%2300E5FF'/%3E%3Cstop offset='55%25' stop-color='%238B5CF6'/%3E%3Cstop offset='100%25' stop-color='%23FF1E7A'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='6' y='6' width='108' height='108' rx='26' fill='%23090C15' stroke='url(%23borderGrad)' stroke-width='5'/%3E%3Cpath d='M39 34 L35 20 L48 27 L60 15 L72 27 L85 20 L81 34 Z' fill='url(%23crownGrad)'/%3E%3Ccircle cx='35' cy='18' r='3.5' fill='%23FDE047'/%3E%3Ccircle cx='60' cy='13' r='4.2' fill='%23FDE047'/%3E%3Ccircle cx='85' cy='18' r='3.5' fill='%23FDE047'/%3E%3Cpath d='M36 38 H49 V55 H71 V38 H84 V88 H71 V67 H49 V88 H36 Z' fill='%23FFFFFF'/%3E%3Cpolygon points='54,56 68,63 54,70' fill='url(%23ringGrad)'/%3E%3Cpath d='M22 66 C18 82, 98 76, 98 54 C98 46, 88 43, 84 44' fill='none' stroke='url(%23ringGrad)' stroke-width='5.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              pink: '#FF1E7A',
+              cyan: '#00E5FF',
+              gold: '#F59E0B',
+              dark: '#07090F',
+              surface: '#10131D',
+              card: '#171B29',
+            },
+          },
+          keyframes: {
+            spinSlow: {
+              '0%': { transform: 'rotate(0deg)' },
+              '100%': { transform: 'rotate(360deg)' },
+            },
+            popHeart: {
+              '0%': { transform: 'scale(0.3) translateY(10px)', opacity: '0' },
+              '25%': { transform: 'scale(1.22) translateY(0px)', opacity: '1' },
+              '55%': { transform: 'scale(0.95) translateY(-4px)', opacity: '1' },
+              '100%': { transform: 'scale(1.15) translateY(-24px)', opacity: '0' },
+            },
+            pulseGlow: {
+              '0%, 100%': { opacity: '0.65', transform: 'scale(1)' },
+              '50%': { opacity: '1', transform: 'scale(1.08)' },
+            },
+          },
+          animation: {
+            'spin-slow': 'spinSlow 7s linear infinite',
+            'pop-heart': 'popHeart 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+            'pulse-glow': 'pulseGlow 2.4s ease-in-out infinite',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Custom scrollbar hiding & sleek visual polish */
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #07090F;
+      color: #F8FAFC;
+      overflow: hidden;
+      height: 100%;
+      width: 100%;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* HCAKA dual-neon cyan & magenta glow shadow */
+    .brand-badge-shadow {
+      box-shadow: -2.5px 0 0 #00E5FF, 2.5px 0 0 #FF1E7A, 0 4px 16px rgba(255, 30, 122, 0.25);
+    }
+
+    .hcaka-wordmark {
+      text-shadow: -1.5px 0 0 rgba(0, 229, 255, 0.8), 1.5px 0 0 rgba(255, 30, 122, 0.8);
+    }
+
+    /* Smooth glassmorphism surfaces */
+    .glass-panel {
+      background: rgba(16, 19, 29, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Animated gradient canvas fallback when sample video streams load or buffer */
+    @keyframes ambientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .ambient-video-bg {
+      background-size: 260% 260%;
+      animation: ambientShift 12s ease infinite;
+    }
+  </style>
+</head>
+<body class="bg-brand-dark text-slate-100 antialiased selection:bg-brand-pink selection:text-white">
+  <!-- App Root Container -->
+  <div id="app" class="relative w-full h-full flex flex-col md:flex-row overflow-hidden">
+
+    <!-- Desktop Left Sidebar Navigation -->
+    <aside class="hidden md:flex md:w-64 lg:w-72 flex-col justify-between border-r border-white/10 bg-brand-surface/95 p-5 z-20 shrink-0">
+      <div class="space-y-6">
+        <!-- Brand Logo (HCAKA Custom Vector Emblem) -->
+        <div class="flex items-center justify-between">
+          <button id="brandHomeBtn" type="button" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div class="relative w-12 h-12 shrink-0 transition-transform duration-200 group-hover:scale-105 drop-shadow-[0_4px_14px_rgba(0,229,255,0.28)]">
+              <svg class="w-full h-full" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HCAKA Logo">
+                <defs>
+                  <linearGradient id="hcakaBorderDesk" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00E5FF"/>
+                    <stop offset="50%" stop-color="#3B82F6"/>
+                    <stop offset="100%" stop-color="#FF1E7A"/>
+                  </linearGradient>
+                  <linearGradient id="hcakaBgDesk" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0B192C"/>
+                    <stop offset="55%" stop-color="#0A0D16"/>
+                    <stop offset="100%" stop-color="#1E0B1A"/>
+                  </linearGradient>
+                  <linearGradient id="hcakaCrownDesk" x1="35" y1="12" x2="85" y2="34" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#FEF08A"/>
+                    <stop offset="45%" stop-color="#F59E0B"/>
+                    <stop offset="100%" stop-color="#B45309"/>
+                  </linearGradient>
+                  <linearGradient id="hcakaOrbitDesk" x1="18" y1="68" x2="102" y2="48" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00E5FF"/>
+                    <stop offset="52%" stop-color="#8B5CF6"/>
+                    <stop offset="100%" stop-color="#FF1E7A"/>
+                  </linearGradient>
+                  <linearGradient id="hcakaPlayDesk" x1="53" y1="53" x2="69" y2="67" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#00E5FF"/>
+                    <stop offset="100%" stop-color="#FF1E7A"/>
+                  </linearGradient>
+                </defs>
+                <!-- Rounded Dark Neon App Icon Frame -->
+                <rect x="5" y="5" width="110" height="110" rx="26" fill="url(#hcakaBgDesk)" stroke="url(#hcakaBorderDesk)" stroke-width="4.5"/>
+                <!-- 3-Point Crown with Gold Orbs -->
+                <path d="M40 33 L35 19 L49 26 L60 14 L71 26 L85 19 L80 33 Z" fill="url(#hcakaCrownDesk)"/>
+                <circle cx="35" cy="17.5" r="3.4" fill="#FDE047"/>
+                <circle cx="60" cy="12" r="4.2" fill="#FEF08A"/>
+                <circle cx="85" cy="17.5" r="3.4" fill="#FDE047"/>
+                <!-- Back Orbit Ring Segment -->
+                <path d="M84 41 C96 42, 102 47, 100 54" stroke="url(#hcakaOrbitDesk)" stroke-width="5" stroke-linecap="round"/>
+                <!-- 3D Extruded 'H' Cyan Left Edge & Pink Right Edge -->
+                <path d="M35 37 H48 V53 H72 V37 H85 V83 H72 V64 H48 V83 H35 Z" fill="#00E5FF" transform="translate(-2.2, 0)"/>
+                <path d="M35 37 H48 V53 H72 V37 H85 V83 H72 V64 H48 V83 H35 Z" fill="#FF1E7A" transform="translate(2.2, 0)"/>
+                <!-- Crisp White 'H' Foreground -->
+                <path d="M35 37 H48 V53 H72 V37 H85 V83 H72 V64 H48 V83 H35 Z" fill="#FFFFFF"/>
+                <!-- Neon Play Triangle inside 'H' Crossbar -->
+                <polygon points="54,52.5 68.5,59.5 54,66.5" fill="url(#hcakaPlayDesk)"/>
+                <!-- Front Orbit Swoosh Ring -->
+                <path d="M23 63 C16 78, 92 76, 100 54" stroke="url(#hcakaOrbitDesk)" stroke-width="5.5" stroke-linecap="round"/>
+                <!-- Bold HCAKA Wordmark inside Icon Base -->
+                <text x="60" y="103" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-weight="900" font-size="18.5" letter-spacing="1.2">HCAKA</text>
+              </svg>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xl font-black tracking-tight text-white hcaka-wordmark">HCAKA</span>
+                <span class="px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded bg-brand-cyan/15 text-brand-cyan border border-brand-cyan/30">Live</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Global Creator Stage</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Primary Navigation -->
+        <nav class="space-y-1.5" aria-label="Primary Navigation">
+          <button id="navForYouDesktop" type="button" class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all bg-white/10 text-white shadow-sm">
+            <svg class="w-5 h-5 text-brand-pink shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            </svg>
+            <span>For You</span>
+          </button>
+
+          <button id="navFollowingDesktop" type="button" class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+            <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+            <span>Following</span>
+            <span id="followingCountBadge" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-white/10 text-slate-300 font-semibold">0</span>
+          </button>
+
+          <button id="navMyProfileDesktop" type="button" class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all">
+            <svg class="w-5 h-5 text-slate-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span>My Profile</span>
+            <span id="myUploadsCountBadge" class="ml-auto text-xs px-2 py-0.5 rounded-full bg-brand-cyan/15 text-brand-cyan font-semibold">0</span>
+          </button>
+
+          <button id="openUploadDesktopBtn" type="button" class="w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-brand-cyan via-blue-600 to-brand-pink hover:brightness-110 active:scale-[0.99] transition-all shadow-lg shadow-brand-pink/25">
+            <svg class="w-5 h-5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+            </svg>
+            <span>Upload to HCAKA</span>
+          </button>
+
+          <button id="openLiveStudioDesktopBtn" type="button" class="w-full flex items-center justify-between px-4 py-3 rounded-xl font-bold text-sm text-white bg-rose-600/90 hover:bg-rose-600 active:scale-[0.99] transition-all border border-rose-400/40 shadow-lg shadow-rose-600/25">
+            <span class="flex items-center gap-3.5">
+              <span class="relative flex h-3 w-3 shrink-0">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
+              </span>
+              <span>Go LIVE</span>
+            </span>
+            <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-black/35 text-rose-100">Studio</span>
+          </button>
+        </nav>
+
+        <!-- Global Feed Community Card -->
+        <div class="rounded-2xl bg-brand-card/90 border border-white/10 p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="relative flex h-2.5 w-2.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-400"></span>
+              </span>
+              <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">HCAKA Global Feed</span>
+            </div>
+            <span id="globalVideoCounter" class="text-xs font-semibold text-slate-300">0 clips</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Every clip posted on HCAKA broadcasts to the live global stream for viewers everywhere to watch, like, and comment on.
+          </p>
+          <div class="flex items-center justify-between pt-1 border-t border-white/10 text-[11px] text-slate-400">
+            <span>Worldwide Reach</span>
+            <span class="text-brand-cyan font-semibold">140+ Regions Live</span>
+          </div>
+        </div>
+
+        <!-- Trending Tags Quick Filter -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400">Trending Now</h2>
+            <button id="clearTagFilterBtn" type="button" class="hidden text-[11px] text-brand-cyan hover:underline">Reset</button>
+          </div>
+          <div id="trendingTagsContainer" class="flex flex-wrap gap-1.5">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Account Status Card & Bottom Keyboard Hint -->
+      <div class="space-y-3">
+        <!-- Signed-Out / Signed-In Account Card -->
+        <div id="desktopAccountCard" class="rounded-2xl bg-brand-card/95 border border-white/10 p-3.5">
+          <!-- Populated dynamically based on currentUser state -->
+        </div>
+
+        <div class="pt-3 border-t border-white/10 text-[11px] text-slate-400 space-y-1.5">
+          <div class="flex items-center justify-between">
+            <span>Scroll / Swipe</span>
+            <span class="text-slate-300 font-medium">Next / Prev Clip</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Double-Tap Video</span>
+            <span class="text-slate-300 font-medium">Instant Like</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span>Keys ↑ / ↓ or Space</span>
+            <span class="text-slate-300 font-medium">Navigate / Play</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Center Stage Area -->
+    <main class="relative flex-1 h-full flex flex-col items-center justify-center bg-brand-dark overflow-hidden">
+
+      <!-- Mobile Top Overlay Header (Featuring HCAKA Logo + Wordmark + Tabs + Search) -->
+      <header class="md:hidden absolute top-0 inset-x-0 z-30 flex items-center justify-between px-3.5 py-2.5 bg-gradient-to-b from-black/85 via-black/45 to-transparent pointer-events-none">
+        <!-- HCAKA Logo + Brand Mark -->
+        <button id="mobileBrandLogoBtn" type="button" class="flex items-center gap-1.5 pointer-events-auto focus:outline-none">
+          <svg class="w-8 h-8 shrink-0 drop-shadow-[0_2px_8px_rgba(0,229,255,0.4)]" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="HCAKA Logo">
+            <defs>
+              <linearGradient id="hcakaBorderMob" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="50%" stop-color="#3B82F6"/>
+                <stop offset="100%" stop-color="#FF1E7A"/>
+              </linearGradient>
+              <linearGradient id="hcakaCrownMob" x1="35" y1="12" x2="85" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="50%" stop-color="#F59E0B"/>
+                <stop offset="100%" stop-color="#B45309"/>
+              </linearGradient>
+              <linearGradient id="hcakaOrbitMob" x1="18" y1="68" x2="102" y2="48" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="52%" stop-color="#8B5CF6"/>
+                <stop offset="100%" stop-color="#FF1E7A"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="108" height="108" rx="26" fill="#090D18" stroke="url(#hcakaBorderMob)" stroke-width="5"/>
+            <path d="M40 34 L35 20 L49 27 L60 15 L71 27 L85 20 L80 34 Z" fill="url(#hcakaCrownMob)"/>
+            <circle cx="35" cy="18" r="3.5" fill="#FDE047"/>
+            <circle cx="60" cy="13" r="4.3" fill="#FEF08A"/>
+            <circle cx="85" cy="18" r="3.5" fill="#FDE047"/>
+            <path d="M35 38 H48 V55 H72 V38 H85 V88 H72 V67 H48 V88 H35 Z" fill="#FFFFFF"/>
+            <polygon points="54,55 68.5,62 54,69" fill="url(#hcakaOrbitMob)"/>
+            <path d="M22 66 C16 82, 94 78, 100 54 C101 47, 90 43, 84 44" stroke="url(#hcakaOrbitMob)" stroke-width="6" stroke-linecap="round"/>
+          </svg>
+          <span class="text-base font-black tracking-tight text-white hcaka-wordmark">HCAKA</span>
+        </button>
+
+        <!-- Following | For You Center Switcher -->
+        <div class="flex items-center gap-3.5 pointer-events-auto">
+          <button id="navFollowingMobile" type="button" class="text-xs font-semibold text-white/70 hover:text-white transition relative py-1">
+            Following
+          </button>
+          <span class="text-white/25 text-xs">|</span>
+          <button id="navForYouMobile" type="button" class="text-xs font-bold text-white transition relative py-1">
+            For You
+            <span id="mobileActiveTabBar" class="absolute bottom-0 inset-x-0 h-0.5 rounded-full bg-gradient-to-r from-brand-cyan to-brand-pink"></span>
+          </button>
+        </div>
+
+        <!-- Mobile Search / Tags Button -->
+        <button id="openUploadMobileTopBtn" type="button" aria-label="Search Tags" class="pointer-events-auto w-8 h-8 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center text-white hover:bg-white/20 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </header>
+
+      <!-- Desktop Top Floating Global Indicator & Prev/Next Controls -->
+      <div class="hidden md:flex items-center justify-between w-full max-w-[540px] px-4 py-2.5 z-20 shrink-0">
+        <div class="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-brand-surface/90 border border-white/10 text-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-slate-300 font-medium">HCAKA Global</span>
+          <span class="text-slate-500">•</span>
+          <span id="desktopFeedModeLabel" class="font-semibold text-brand-cyan">For You</span>
+          <span id="desktopActiveTagPill" class="hidden px-2 py-0.5 rounded-full bg-brand-pink/20 text-brand-pink font-semibold text-[11px]"></span>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="prevVideoBtn" type="button" aria-label="Previous Video" class="w-9 h-9 rounded-full bg-brand-surface/90 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-200 transition active:scale-95 disabled:opacity-35 disabled:pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+            </svg>
+          </button>
+          <button id="nextVideoBtn" type="button" aria-label="Next Video" class="w-9 h-9 rounded-full bg-brand-surface/90 hover:bg-white/15 border border-white/10 flex items-center justify-center text-slate-200 transition active:scale-95 disabled:opacity-35 disabled:pointer-events-none">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vertical Video Stage Wrapper (Full-screen on mobile, sleek vertical frame on desktop) -->
+      <div class="relative w-full h-full md:h-[calc(100vh-58px)] md:max-h-[880px] md:w-auto md:aspect-[9/16] md:rounded-[28px] md:border md:border-white/15 md:shadow-[0_25px_90px_rgba(0,0,0,0.85)] overflow-hidden bg-black">
+
+        <!-- Scrollable / Swipeable Vertical Feed Track -->
+        <div id="videoFeedTrack" class="w-full h-full overflow-y-scroll snap-y snap-mandatory no-scrollbar scroll-smooth">
+          <!-- Video cards dynamically rendered here -->
+        </div>
+
+        <!-- Empty Feed State (e.g., when Following tab has 0 creators followed or tag filter has 0 matches) -->
+        <div id="emptyFeedState" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-brand-surface via-brand-dark to-black">
+          <div class="w-16 h-16 rounded-2xl bg-white/5 border border-white/10 flex items-center justify-center mb-4">
+            <svg class="w-8 h-8 text-brand-pink" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 id="emptyFeedTitle" class="text-lg font-bold text-white mb-1.5">No videos here yet</h3>
+          <p id="emptyFeedDescription" class="text-sm text-slate-400 max-w-xs mb-5">
+            Follow creators in the For You feed or upload a video to share with the world.
+          </p>
+          <div class="flex items-center gap-3">
+            <button id="emptySwitchToForYouBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-white/10 hover:bg-white/15 text-white transition">
+              Back to For You
+            </button>
+            <button id="emptyOpenUploadBtn" type="button" class="px-4 py-2.5 rounded-xl text-xs font-bold bg-brand-pink hover:brightness-110 text-white transition">
+              Upload Clip
+            </button>
+          </div>
+        </div>
+
+        <!-- Account Activity & Engagement Summary Bar (Shown on My Profile when signed in) -->
+        <div id="accountActivityPanel" class="hidden absolute top-14 md:top-12 inset-x-3 z-30 rounded-2xl glass-panel border border-brand-cyan/30 p-3.5 shadow-xl">
+          <!-- Populated dynamically when viewing My Profile -->
+        </div>
+
+        <!-- Interactive Comments Drawer (Inside Stage) -->
+        <div id="commentsDrawerBackdrop" class="hidden absolute inset-0 z-40 bg-black/55 backdrop-blur-[2px] transition-opacity"></div>
+        <section id="commentsDrawer" aria-label="Comments Drawer" class="hidden absolute inset-x-0 bottom-0 z-50 h-[68%] rounded-t-3xl bg-brand-surface border-t border-white/15 flex flex-col shadow-2xl transition-transform duration-300">
+          <!-- Drawer Handle & Header -->
+          <div class="px-4 pt-3 pb-3 border-b border-white/10 flex items-center justify-between shrink-0">
+            <div class="w-8"></div>
+            <div class="flex flex-col items-center">
+              <div class="w-10 h-1 rounded-full bg-white/25 mb-2"></div>
+              <h3 id="commentsDrawerTitle" class="text-sm font-bold text-white">0 comments</h3>
+            </div>
+            <button id="closeCommentsBtn" type="button" aria-label="Close Comments" class="w-8 h-8 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-slate-300 transition">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Comments List -->
+          <div id="commentsList" class="flex-1 overflow-y-auto px-4 py-3 space-y-4 no-scrollbar">
+            <!-- Comments dynamically injected -->
+          </div>
+
+          <!-- Add Comment Form -->
+          <form id="commentForm" class="p-3 border-t border-white/10 bg-brand-card/95 flex items-center gap-2.5 shrink-0">
+            <div id="commentUserAvatar" class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-cyan to-blue-500 flex items-center justify-center text-xs font-extrabold text-brand-dark shrink-0">
+              YOU
+            </div>
+            <input
+              id="commentInput"
+              type="text"
+              maxlength="180"
+              placeholder="Add a comment for global viewers..."
+              class="flex-1 rounded-full bg-brand-dark border border-white/15 focus:border-brand-cyan px-4 py-2 text-xs text-white placeholder-slate-500 focus:outline-none transition"
+              required
+            />
+            <button type="submit" class="px-4 py-2 rounded-full bg-brand-pink hover:brightness-110 active:scale-95 text-xs font-bold text-white transition shrink-0">
+              Post
+            </button>
+          </form>
+        </section>
+
+      </div>
+
+      <!-- Mobile Bottom Navigation Bar (Home, Friends, + Upload, Discover, Profile) -->
+      <nav class="md:hidden w-full h-14 bg-brand-dark/95 border-t border-white/10 flex items-center justify-around px-1 z-30 shrink-0" aria-label="Mobile Navigation">
+        <button id="mobileTabHome" type="button" class="flex flex-col items-center justify-center gap-0.5 text-white px-2.5 py-1">
+          <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3l9-8z" />
+          </svg>
+          <span class="text-[10px] font-bold">Home</span>
+        </button>
+
+        <button id="mobileTabFollowing" type="button" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white px-2.5 py-1 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+          <span class="text-[10px] font-semibold">Friends</span>
+        </button>
+
+        <button id="openUploadMobileBottomBtn" type="button" aria-label="Upload Video to HCAKA" class="relative flex items-center justify-center w-12 h-8 rounded-lg bg-white text-brand-dark brand-badge-shadow active:scale-95 transition">
+          <svg class="w-5 h-5 font-bold" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+          </svg>
+        </button>
+
+        <button id="mobileTabLiveBtn" type="button" class="flex flex-col items-center justify-center gap-0.5 text-rose-400 hover:text-rose-300 px-2.5 py-1 transition">
+          <span class="w-5 h-5 rounded-full bg-rose-600 text-white text-[9px] font-black flex items-center justify-center shadow">LIVE</span>
+          <span class="text-[10px] font-bold">Go Live</span>
+        </button>
+
+        <button id="mobileTabExplore" type="button" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white px-2.5 py-1 transition relative">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+          </svg>
+          <span class="text-[10px] font-semibold">Discover</span>
+        </button>
+
+        <button id="mobileTabGlobal" type="button" class="flex flex-col items-center justify-center gap-0.5 text-slate-400 hover:text-white px-2.5 py-1 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+          </svg>
+          <span id="mobileGlobalCount" class="text-[10px] font-bold">Profile</span>
+        </button>
+      </nav>
+
+    </main>
+  </div>
+
+  <!-- Upload Video Modal -->
+  <div id="uploadModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-xl rounded-3xl bg-brand-surface border border-white/15 shadow-2xl overflow-hidden my-auto">
+      <!-- Modal Header -->
+      <div class="px-6 py-4 border-b border-white/10 flex items-center justify-between bg-brand-card/60">
+        <div class="flex items-center gap-3">
+          <svg class="w-9 h-9 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="hcakaBorderModal" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="100%" stop-color="#FF1E7A"/>
+              </linearGradient>
+              <linearGradient id="hcakaCrownModal" x1="35" y1="12" x2="85" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="108" height="108" rx="26" fill="#090D18" stroke="url(#hcakaBorderModal)" stroke-width="5"/>
+            <path d="M40 34 L35 20 L49 27 L60 15 L71 27 L85 20 L80 34 Z" fill="url(#hcakaCrownModal)"/>
+            <path d="M35 38 H48 V55 H72 V38 H85 V88 H72 V67 H48 V88 H35 Z" fill="#FFFFFF"/>
+            <polygon points="54,55 68.5,62 54,69" fill="url(#hcakaBorderModal)"/>
+          </svg>
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg font-extrabold text-white">Upload to HCAKA</h2>
+              <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Global</span>
+            </div>
+            <p class="text-xs text-slate-400">Share a video with everyone watching HCAKA</p>
+          </div>
+        </div>
+        <button id="closeUploadModalBtn" type="button" aria-label="Close Upload Modal" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body Form -->
+      <form id="uploadVideoForm" class="p-6 space-y-4">
+        <!-- Active Creator Identity Bar -->
+        <div class="flex items-center justify-between gap-3 rounded-2xl bg-brand-dark/90 border border-white/10 px-3.5 py-2.5">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="uploadCreatorAvatar" class="w-8 h-8 rounded-full bg-gradient-to-tr from-brand-cyan to-brand-pink flex items-center justify-center text-xs font-extrabold text-white shrink-0">
+              HC
+            </div>
+            <div class="min-w-0">
+              <div id="uploadCreatorNameDisplay" class="text-xs font-bold text-white truncate">Creator</div>
+              <div id="uploadCreatorHandleSub" class="text-[11px] text-brand-cyan truncate">@creator</div>
+            </div>
+          </div>
+          <button id="switchAccountFromUploadBtn" type="button" class="text-[11px] font-semibold text-slate-300 hover:text-white px-2.5 py-1 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 transition shrink-0">
+            Switch Account
+          </button>
+        </div>
+
+        <!-- Video File Drop / Picker + Live Preview -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <label for="videoFileInput" class="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-white/15 hover:border-brand-cyan/70 bg-brand-dark/70 p-4 text-center cursor-pointer transition min-h-[155px]">
+            <div class="w-10 h-10 rounded-xl bg-brand-pink/15 text-brand-pink flex items-center justify-center mb-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <span id="filePickerLabel" class="text-xs font-bold text-white">Choose MP4, WebM, or MOV</span>
+            <span id="filePickerSubtext" class="text-[11px] text-slate-400 mt-1">Or pick a sample clip below</span>
+            <input id="videoFileInput" type="file" accept="video/*" class="hidden" />
+          </label>
+
+          <!-- Preview Box -->
+          <div class="relative rounded-2xl bg-black border border-white/10 overflow-hidden flex items-center justify-center min-h-[155px]">
+            <video id="uploadPreviewVideo" class="hidden w-full h-full object-cover max-h-44" controls muted playsinline loop></video>
+            <div id="uploadPreviewPlaceholder" class="p-4 text-center">
+              <p class="text-xs font-semibold text-slate-400">Video Preview</p>
+              <p class="text-[11px] text-slate-500 mt-0.5">Select a file or sample preset</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Instant Sample Presets for Easy Testing -->
+        <div>
+          <span class="block text-xs font-semibold text-slate-300 mb-2">Quick Sample Clips (One-Click Demo)</span>
+          <div id="samplePresetsGrid" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Title & Creator Handle -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="videoTitleInput" class="block text-xs font-semibold text-slate-300 mb-1">Video Title *</label>
+            <input
+              id="videoTitleInput"
+              type="text"
+              maxlength="90"
+              placeholder="e.g., Sunset Rooftop Session"
+              class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+              required
+            />
+          </div>
+          <div>
+            <label for="creatorHandleInput" class="block text-xs font-semibold text-slate-300 mb-1">Creator Handle</label>
+            <input
+              id="creatorHandleInput"
+              type="text"
+              maxlength="30"
+              readonly
+              class="w-full rounded-xl bg-brand-dark/70 border border-white/10 px-3.5 py-2 text-sm text-brand-cyan font-semibold focus:outline-none cursor-not-allowed"
+            />
+          </div>
+        </div>
+
+        <!-- Caption -->
+        <div>
+          <label for="videoCaptionInput" class="block text-xs font-semibold text-slate-300 mb-1">Caption</label>
+          <textarea
+            id="videoCaptionInput"
+            rows="2"
+            maxlength="220"
+            placeholder="Tell global viewers what's happening in this clip..."
+            class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none transition resize-none"
+          ></textarea>
+        </div>
+
+        <!-- Tags & Region -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="videoTagsInput" class="block text-xs font-semibold text-slate-300 mb-1">Hashtags</label>
+            <input
+              id="videoTagsInput"
+              type="text"
+              maxlength="100"
+              placeholder="#vibes #travel #global"
+              class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+            />
+          </div>
+          <div>
+            <label for="videoRegionInput" class="block text-xs font-semibold text-slate-300 mb-1">Region / Vibe Tag</label>
+            <input
+              id="videoRegionInput"
+              type="text"
+              maxlength="40"
+              placeholder="e.g., Accra, Ghana • Global"
+              class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+            />
+          </div>
+        </div>
+
+        <!-- Validation Error Message -->
+        <div id="uploadFormError" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 px-3.5 py-2 text-xs text-rose-200"></div>
+
+        <!-- Modal Footer Actions -->
+        <div class="flex items-center justify-end gap-3 pt-2 border-t border-white/10">
+          <button id="cancelUploadBtn" type="button" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-300 hover:bg-white/10 transition">
+            Cancel
+          </button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-brand-cyan via-blue-600 to-brand-pink hover:brightness-110 active:scale-95 text-white shadow-lg shadow-brand-pink/25 transition">
+            Publish to Global Feed
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Tags Sheet Modal -->
+  <div id="mobileTagsModal" class="hidden fixed inset-0 z-50 flex items-end justify-center bg-black/75 backdrop-blur-sm md:hidden">
+    <div class="w-full rounded-t-3xl bg-brand-surface border-t border-white/15 p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white">Explore Trending Tags</h3>
+        <button id="closeMobileTagsBtn" type="button" class="w-8 h-8 rounded-full bg-white/10 flex items-center justify-center text-slate-300">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+      <div id="mobileTrendingTagsContainer" class="flex flex-wrap gap-2"></div>
+      <button id="mobileClearTagBtn" type="button" class="w-full py-2.5 rounded-xl bg-white/10 text-xs font-bold text-white">
+        Show All Global Videos
+      </button>
+    </div>
+  </div>
+
+  <!-- Sign Up / Sign In Account Modal (Required before uploading videos) -->
+  <div id="authModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+    <div class="relative w-full max-w-md rounded-3xl bg-brand-surface border border-white/15 shadow-2xl overflow-hidden my-auto">
+      <!-- Top Neon Accent Bar -->
+      <div class="h-1.5 w-full bg-gradient-to-r from-brand-cyan via-blue-500 to-brand-pink"></div>
+
+      <!-- Header -->
+      <div class="px-6 pt-5 pb-4 border-b border-white/10 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="hcakaBorderAuth" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#00E5FF"/>
+                <stop offset="100%" stop-color="#FF1E7A"/>
+              </linearGradient>
+              <linearGradient id="hcakaCrownAuth" x1="35" y1="12" x2="85" y2="34" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FEF08A"/>
+                <stop offset="100%" stop-color="#F59E0B"/>
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="108" height="108" rx="26" fill="#090D18" stroke="url(#hcakaBorderAuth)" stroke-width="5"/>
+            <path d="M40 34 L35 20 L49 27 L60 15 L71 27 L85 20 L80 34 Z" fill="url(#hcakaCrownAuth)"/>
+            <path d="M35 38 H48 V55 H72 V38 H85 V88 H72 V67 H48 V88 H35 Z" fill="#FFFFFF"/>
+            <polygon points="54,55 68.5,62 54,69" fill="url(#hcakaBorderAuth)"/>
+          </svg>
+          <div>
+            <h2 id="authModalTitle" class="text-lg font-extrabold text-white">Create Your HCAKA Account</h2>
+            <p id="authModalSubtitle" class="text-xs text-slate-400">Sign up to publish videos to the global feed</p>
+          </div>
+        </div>
+        <button id="closeAuthModalBtn" type="button" aria-label="Close Account Modal" class="w-9 h-9 rounded-full bg-white/5 hover:bg-white/15 flex items-center justify-center text-slate-300 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mode Switcher Tabs (Sign Up vs Sign In) -->
+      <div class="px-6 pt-4">
+        <div class="grid grid-cols-2 p-1 rounded-xl bg-brand-dark border border-white/10">
+          <button id="authTabSignUp" type="button" class="py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-brand-cyan/20 to-brand-pink/20 text-white border border-white/15 transition">
+            New Account (Sign Up)
+          </button>
+          <button id="authTabSignIn" type="button" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+            Sign In
+          </button>
+        </div>
+      </div>
+
+      <!-- Sign Up Form -->
+      <form id="signUpForm" class="p-6 space-y-3.5">
+        <div id="authNoticeBanner" class="hidden rounded-xl bg-brand-cyan/10 border border-brand-cyan/30 px-3.5 py-2.5 text-xs text-brand-cyan flex items-center gap-2">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="authNoticeText">Create a free HCAKA creator account first to upload videos.</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="signUpNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Display Name *</label>
+            <input
+              id="signUpNameInput"
+              type="text"
+              maxlength="40"
+              placeholder="e.g., Ama Mensah"
+              class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+              required
+            />
+          </div>
+          <div>
+            <label for="signUpHandleInput" class="block text-xs font-semibold text-slate-300 mb-1">Creator Handle *</label>
+            <input
+              id="signUpHandleInput"
+              type="text"
+              maxlength="28"
+              placeholder="@ama_creates"
+              class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+              required
+            />
+          </div>
+        </div>
+
+        <div>
+          <label for="signUpEmailInput" class="block text-xs font-semibold text-slate-300 mb-1">Email Address *</label>
+          <input
+            id="signUpEmailInput"
+            type="email"
+            maxlength="80"
+            placeholder="you@example.com"
+            class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+            required
+          />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="signUpPasswordInput" class="block text-xs font-semibold text-slate-300 mb-1">Password *</label>
+            <input
+              id="signUpPasswordInput"
+              type="password"
+              minlength="4"
+              maxlength="60"
+              placeholder="Min 4 characters"
+              class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+              required
+            />
+          </div>
+          <div>
+            <label for="signUpRegionInput" class="block text-xs font-semibold text-slate-300 mb-1">Country / City</label>
+            <input
+              id="signUpRegionInput"
+              type="text"
+              maxlength="40"
+              placeholder="e.g., Accra, Ghana"
+              class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+            />
+          </div>
+        </div>
+
+        <div id="signUpErrorBanner" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 px-3.5 py-2 text-xs text-rose-200"></div>
+
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-brand-cyan via-blue-600 to-brand-pink hover:brightness-110 active:scale-[0.99] text-white shadow-lg shadow-brand-pink/25 transition">
+          Create Account & Continue
+        </button>
+      </form>
+
+      <!-- Sign In Form (for returning registered accounts) -->
+      <form id="signInForm" class="hidden p-6 space-y-4">
+        <div>
+          <label for="signInIdentifierInput" class="block text-xs font-semibold text-slate-300 mb-1">Email or Creator Handle *</label>
+          <input
+            id="signInIdentifierInput"
+            type="text"
+            maxlength="80"
+            placeholder="you@example.com or @handle"
+            class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="signInPasswordInput" class="block text-xs font-semibold text-slate-300 mb-1">Password *</label>
+          <input
+            id="signInPasswordInput"
+            type="password"
+            maxlength="60"
+            placeholder="Enter your password"
+            class="w-full rounded-xl bg-brand-dark border border-white/15 focus:border-brand-cyan px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none transition"
+            required
+          />
+        </div>
+
+        <div id="signInErrorBanner" class="hidden rounded-xl bg-rose-500/15 border border-rose-500/40 px-3.5 py-2 text-xs text-rose-200"></div>
+
+        <button type="submit" class="w-full py-3 rounded-xl text-sm font-bold bg-gradient-to-r from-brand-cyan via-blue-600 to-brand-pink hover:brightness-110 active:scale-[0.99] text-white shadow-lg shadow-brand-pink/25 transition">
+          Sign In to HCAKA
+        </button>
+
+        <div id="savedAccountsQuickList" class="pt-2 border-t border-white/10 space-y-2">
+          <!-- Populated with accounts created in this session for easy 1-click sign-in -->
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification Banner -->
+  <div id="toastBanner" class="hidden fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full glass-panel border border-white/15 shadow-2xl flex items-center gap-2.5 text-xs font-semibold text-white transition-all">
+    <span id="toastDot" class="w-2 h-2 rounded-full bg-brand-cyan"></span>
+    <span id="toastMessage">Action completed</span>
+  </div>
+
+  <script>
+    /**
+     * PulseTok — Short-Form Vertical Video Feed Prototype
+     * Self-contained application supporting:
+     * - Vertical video feed with scroll snap, prev/next buttons, keyboard arrows, and swipe gestures
+     * - Video playback control, mute/unmute toggle, and double-tap heart burst
+     * - Like, comment drawer with live commenting, share counter + toast feedback, and creator follow toggle
+     * - Upload modal supporting local file selection (URL.createObjectURL) AND instant sample video presets
+     * - Global feed prepending newly uploaded videos so they appear immediately in the shared feed
+     */
+
+    // Public sample video presets (reliable open MP4 streams + rich ambient gradient fallback)
+    const SAMPLE_VIDEO_PRESETS = [
+      {
+        id: 'preset-ocean',
+        presetLabel: 'Ocean Waves',
+        badge: 'Nature • 4K',
+        title: 'Pacific Sunset Tide & Golden Spray',
+        handle: '@marina_waves',
+        creatorName: 'Marina Solis',
+        region: 'Lisbon, Portugal',
+        caption: 'Chasing golden hour along the Atlantic coast right before high tide rolled in.',
+        tags: ['ocean', 'sunset', 'travel'],
+        sound: 'Original Sound — Atlantic Breeze',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        gradient: 'from-amber-500 via-rose-600 to-indigo-900',
+        avatarGradient: 'from-amber-400 to-rose-500',
+        likes: 18420,
+        shares: 942,
+        comments: [
+          { id: 'c-101', author: '@kenji_lens', text: 'The lighting on the water is unreal!', time: '12m ago' },
+          { id: 'c-102', author: '@amara_diallo', text: 'Need this calm energy right now 🙌', time: '6m ago' }
+        ]
+      },
+      {
+        id: 'preset-city',
+        presetLabel: 'Night Drive',
+        badge: 'City • Vibes',
+        title: 'Late Night Expressway & Neon Reflections',
+        handle: '@neo_drifter',
+        creatorName: 'Devon Park',
+        region: 'Seoul, South Korea',
+        caption: 'Cruising past midnight with lo-fi synths and rain-slicked city lights.',
+        tags: ['nightdrive', 'city', 'vibes'],
+        sound: 'Midnight Synthwave — Neo',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4',
+        gradient: 'from-fuchsia-700 via-purple-900 to-cyan-900',
+        avatarGradient: 'from-fuchsia-500 to-cyan-400',
+        likes: 34910,
+        shares: 2180,
+        comments: [
+          { id: 'c-103', author: '@tunde_creates', text: 'This makes me want to take a night drive immediately.', time: '28m ago' }
+        ]
+      },
+      {
+        id: 'preset-adventure',
+        presetLabel: 'Mountain Trail',
+        badge: 'Adventure • POV',
+        title: 'High Ridge Overlook Above the Clouds',
+        handle: '@summit_aya',
+        creatorName: 'Aya Mensah',
+        region: 'Accra → Aburi Hills',
+        caption: 'Early morning hike to catch the mist lifting over the green valley.',
+        tags: ['hiking', 'adventure', 'global'],
+        sound: 'Morning Birds & Wind — Aya',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4',
+        gradient: 'from-emerald-600 via-teal-800 to-slate-950',
+        avatarGradient: 'from-emerald-400 to-teal-500',
+        likes: 27650,
+        shares: 1510,
+        comments: [
+          { id: 'c-104', author: '@claire_roams', text: 'Breathtaking view! Adding this spot to my list.', time: '41m ago' }
+        ]
+      }
+    ];
+
+    // Initial Global Feed Dataset
+    const INITIAL_VIDEOS = [
+      {
+        id: 'vid-1',
+        title: 'Street Food Symphony at Night Market',
+        handle: '@kofi_kitchen',
+        creatorName: 'Kofi Boateng',
+        region: 'Accra, Ghana',
+        caption: 'Sizzling charcoal grill, fresh plantains, and spicy pepper sauce under warm market lights.',
+        tags: ['streetfood', 'foodie', 'global'],
+        sound: 'Highlife Groove Mix — Kofi',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4',
+        gradient: 'from-orange-600 via-red-700 to-slate-950',
+        avatarGradient: 'from-orange-400 to-red-500',
+        likes: 49200,
+        shares: 3410,
+        isGlobalUpload: true,
+        comments: [
+          { id: 'c-1', author: '@maya_eats', text: 'I can practically smell that spice through my screen 🔥', time: '18m ago' },
+          { id: 'c-2', author: '@lucas_rio', text: 'Street food culture is unmatched worldwide.', time: '9m ago' }
+        ]
+      },
+      {
+        id: 'vid-2',
+        title: '30-Second Motion Poster Breakdown',
+        handle: '@zoe_motion',
+        creatorName: 'Zoe Lindqvist',
+        region: 'Stockholm, Sweden',
+        caption: 'How I pair bold kinetic typography with elastic spring easing in short vertical frames.',
+        tags: ['design', 'motion', 'creator'],
+        sound: 'Minimalist Beat 04 — Zoe',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4',
+        gradient: 'from-indigo-600 via-violet-800 to-slate-950',
+        avatarGradient: 'from-indigo-400 to-pink-500',
+        likes: 21840,
+        shares: 1890,
+        isGlobalUpload: true,
+        comments: [
+          { id: 'c-3', author: '@pixel_sam', text: 'That easing curve is super clean!', time: '34m ago' }
+        ]
+      },
+      {
+        id: 'vid-3',
+        title: 'Golden Hour Skate Session by the Pier',
+        handle: '@mateo_ollie',
+        creatorName: 'Mateo Silva',
+        region: 'São Paulo, Brazil',
+        caption: 'Landing the flatground line right as the sun dipped below the horizon.',
+        tags: ['skate', 'vibes', 'travel'],
+        sound: 'Coastline Beats — Mateo',
+        videoUrl: 'https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4',
+        gradient: 'from-cyan-600 via-blue-800 to-slate-950',
+        avatarGradient: 'from-cyan-400 to-blue-500',
+        likes: 63400,
+        shares: 4120,
+        isGlobalUpload: true,
+        comments: [
+          { id: 'c-4', author: '@rachel_k', text: 'So smooth! Zero hesitation on that catch.', time: '52m ago' }
+        ]
+      }
+    ];
+
+    // Application State
+    const state = {
+      videos: [...INITIAL_VIDEOS],
+      registeredUsers: [],
+      currentUser: null, // null until a new user signs up or signs in
+      pendingUploadAfterAuth: false,
+      activeTab: 'forYou', // 'forYou' | 'following' | 'profile'
+      selectedTag: null,
+      activeVideoIndex: 0,
+      likedIds: new Set(),
+      bookmarkedIds: new Set(),
+      followedHandles: new Set(['@kofi_kitchen']),
+      isMuted: true,
+      activeCommentsVideoId: null,
+      selectedPresetId: null,
+      uploadedObjectUrl: null,
+      activeLiveStream: null,
+      liveCameraStream: null,
+      liveViewerTimer: null,
+      toastTimer: null
+    };
+
+    // DOM Element References
+    const dom = {
+      videoFeedTrack: document.getElementById('videoFeedTrack'),
+      emptyFeedState: document.getElementById('emptyFeedState'),
+      emptyFeedTitle: document.getElementById('emptyFeedTitle'),
+      emptyFeedDescription: document.getElementById('emptyFeedDescription'),
+      emptySwitchToForYouBtn: document.getElementById('emptySwitchToForYouBtn'),
+      emptyOpenUploadBtn: document.getElementById('emptyOpenUploadBtn'),
+
+      // Counters & Badges
+      globalVideoCounter: document.getElementById('globalVideoCounter'),
+      mobileGlobalCount: document.getElementById('mobileGlobalCount'),
+      followingCountBadge: document.getElementById('followingCountBadge'),
+      myUploadsCountBadge: document.getElementById('myUploadsCountBadge'),
+      desktopAccountCard: document.getElementById('desktopAccountCard'),
+      desktopFeedModeLabel: document.getElementById('desktopFeedModeLabel'),
+      desktopActiveTagPill: document.getElementById('desktopActiveTagPill'),
+      mobileActiveTabBar: document.getElementById('mobileActiveTabBar'),
+      trendingTagsContainer: document.getElementById('trendingTagsContainer'),
+      mobileTrendingTagsContainer: document.getElementById('mobileTrendingTagsContainer'),
+      clearTagFilterBtn: document.getElementById('clearTagFilterBtn'),
+
+      // Navigation & Controls
+      brandHomeBtn: document.getElementById('brandHomeBtn'),
+      mobileBrandLogoBtn: document.getElementById('mobileBrandLogoBtn'),
+      navForYouDesktop: document.getElementById('navForYouDesktop'),
+      navFollowingDesktop: document.getElementById('navFollowingDesktop'),
+      navMyProfileDesktop: document.getElementById('navMyProfileDesktop'),
+      navForYouMobile: document.getElementById('navForYouMobile'),
+      navFollowingMobile: document.getElementById('navFollowingMobile'),
+      mobileTabHome: document.getElementById('mobileTabHome'),
+      mobileTabExplore: document.getElementById('mobileTabExplore'),
+      mobileTabFollowing: document.getElementById('mobileTabFollowing'),
+      mobileTabGlobal: document.getElementById('mobileTabGlobal'),
+      prevVideoBtn: document.getElementById('prevVideoBtn'),
+      nextVideoBtn: document.getElementById('nextVideoBtn'),
+
+      // Comments Drawer
+      commentsDrawerBackdrop: document.getElementById('commentsDrawerBackdrop'),
+      commentsDrawer: document.getElementById('commentsDrawer'),
+      commentsDrawerTitle: document.getElementById('commentsDrawerTitle'),
+      closeCommentsBtn: document.getElementById('closeCommentsBtn'),
+      commentsList: document.getElementById('commentsList'),
+      commentForm: document.getElementById('commentForm'),
+      commentInput: document.getElementById('commentInput'),
+      commentUserAvatar: document.getElementById('commentUserAvatar'),
+      accountActivityPanel: document.getElementById('accountActivityPanel'),
+
+      // Upload Modal
+      uploadModal: document.getElementById('uploadModal'),
+      uploadCreatorAvatar: document.getElementById('uploadCreatorAvatar'),
+      uploadCreatorNameDisplay: document.getElementById('uploadCreatorNameDisplay'),
+      uploadCreatorHandleSub: document.getElementById('uploadCreatorHandleSub'),
+      switchAccountFromUploadBtn: document.getElementById('switchAccountFromUploadBtn'),
+      openUploadDesktopBtn: document.getElementById('openUploadDesktopBtn'),
+      openLiveStudioDesktopBtn: document.getElementById('openLiveStudioDesktopBtn'),
+      openUploadMobileTopBtn: document.getElementById('openUploadMobileTopBtn'),
+      openUploadMobileBottomBtn: document.getElementById('openUploadMobileBottomBtn'),
+      mobileTabLiveBtn: document.getElementById('mobileTabLiveBtn'),
+      closeUploadModalBtn: document.getElementById('closeUploadModalBtn'),
+      cancelUploadBtn: document.getElementById('cancelUploadBtn'),
+      uploadVideoForm: document.getElementById('uploadVideoForm'),
+      videoFileInput: document.getElementById('videoFileInput'),
+      filePickerLabel: document.getElementById('filePickerLabel'),
+      filePickerSubtext: document.getElementById('filePickerSubtext'),
+      uploadPreviewVideo: document.getElementById('uploadPreviewVideo'),
+      uploadPreviewPlaceholder: document.getElementById('uploadPreviewPlaceholder'),
+      samplePresetsGrid: document.getElementById('samplePresetsGrid'),
+      videoTitleInput: document.getElementById('videoTitleInput'),
+      creatorHandleInput: document.getElementById('creatorHandleInput'),
+      videoCaptionInput: document.getElementById('videoCaptionInput'),
+      videoTagsInput: document.getElementById('videoTagsInput'),
+      videoRegionInput: document.getElementById('videoRegionInput'),
+      uploadFormError: document.getElementById('uploadFormError'),
+
+      // Auth Modal (Sign Up / Sign In)
+      authModal: document.getElementById('authModal'),
+      authModalTitle: document.getElementById('authModalTitle'),
+      authModalSubtitle: document.getElementById('authModalSubtitle'),
+      closeAuthModalBtn: document.getElementById('closeAuthModalBtn'),
+      authTabSignUp: document.getElementById('authTabSignUp'),
+      authTabSignIn: document.getElementById('authTabSignIn'),
+      signUpForm: document.getElementById('signUpForm'),
+      authNoticeBanner: document.getElementById('authNoticeBanner'),
+      authNoticeText: document.getElementById('authNoticeText'),
+      signUpNameInput: document.getElementById('signUpNameInput'),
+      signUpHandleInput: document.getElementById('signUpHandleInput'),
+      signUpEmailInput: document.getElementById('signUpEmailInput'),
+      signUpPasswordInput: document.getElementById('signUpPasswordInput'),
+      signUpRegionInput: document.getElementById('signUpRegionInput'),
+      signUpErrorBanner: document.getElementById('signUpErrorBanner'),
+      signInForm: document.getElementById('signInForm'),
+      signInIdentifierInput: document.getElementById('signInIdentifierInput'),
+      signInPasswordInput: document.getElementById('signInPasswordInput'),
+      signInErrorBanner: document.getElementById('signInErrorBanner'),
+      savedAccountsQuickList: document.getElementById('savedAccountsQuickList'),
+
+      // Mobile Tags Modal
+      mobileTagsModal: document.getElementById('mobileTagsModal'),
+      closeMobileTagsBtn: document.getElementById('closeMobileTagsBtn'),
+      mobileClearTagBtn: document.getElementById('mobileClearTagBtn'),
+
+      // Go LIVE Studio Modal
+      goLiveModal: document.getElementById('goLiveModal'),
+      closeLiveModalBtn: document.getElementById('closeLiveModalBtn'),
+      cancelLiveBtn: document.getElementById('cancelLiveBtn'),
+      goLiveForm: document.getElementById('goLiveForm'),
+      liveTitleInput: document.getElementById('liveTitleInput'),
+      liveTopicInput: document.getElementById('liveTopicInput'),
+      liveRegionInput: document.getElementById('liveRegionInput'),
+      liveUseCameraCheckbox: document.getElementById('liveUseCameraCheckbox'),
+      goLiveErrorBanner: document.getElementById('goLiveErrorBanner'),
+
+      // Toast
+      toastBanner: document.getElementById('toastBanner'),
+      toastDot: document.getElementById('toastDot'),
+      toastMessage: document.getElementById('toastMessage')
+    };
+
+    // Format numbers concisely (e.g., 1200 -> 1.2K, 1400000 -> 1.4M)
+    function formatCompactNumber(num) {
+      if (typeof num !== 'number' || Number.isNaN(num)) return '0';
+      if (num >= 1_000_000) return `${(num / 1_000_000).toFixed(1).replace(/\.0$/, '')}M`;
+      if (num >= 1_000) return `${(num / 1_000).toFixed(1).replace(/\.0$/, '')}K`;
+      return String(num);
+    }
+
+    // Escape HTML safely for user-generated text
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Generate 2-letter avatar initials from a handle or name
+    function getInitials(handleOrName) {
+      const cleaned = String(handleOrName || 'PT').replace(/^@/, '').trim();
+      if (!cleaned) return 'PT';
+      const parts = cleaned.split(/[_\s.]+/);
+      if (parts.length >= 2) {
+        return (parts[0][0] + parts[1][0]).toUpperCase();
+      }
+      return cleaned.slice(0, 2).toUpperCase();
+    }
+
+    // Display transient toast message
+    function showToast(message, accent = 'cyan') {
+      dom.toastMessage.textContent = message;
+      dom.toastDot.className = `w-2 h-2 rounded-full ${
+        accent === 'pink' ? 'bg-brand-pink' : accent === 'emerald' ? 'bg-emerald-400' : 'bg-brand-cyan'
+      }`;
+      dom.toastBanner.classList.remove('hidden');
+
+      if (state.toastTimer) clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        dom.toastBanner.classList.add('hidden');
+      }, 2600);
+    }
+
+    // Compute currently filtered list of videos based on activeTab and selectedTag
+    function getFilteredVideos() {
+      return state.videos.filter((vid) => {
+        if (state.activeTab === 'following' && !state.followedHandles.has(vid.handle)) {
+          return false;
+        }
+        if (state.activeTab === 'profile') {
+          if (!state.currentUser) return false;
+          if (vid.handle !== state.currentUser.handle) return false;
+        }
+        if (state.selectedTag) {
+          const normalizedSelected = state.selectedTag.toLowerCase().replace(/^#/, '');
+          const vidTags = (vid.tags || []).map((t) => t.toLowerCase().replace(/^#/, ''));
+          if (!vidTags.includes(normalizedSelected)) return false;
+        }
+        return true;
+      });
+    }
+
+    // Compute engagement metrics (likes, followers, shares, and activity log) for a creator's HCAKA account
+    function getAccountEngagementStats(user) {
+      if (!user) {
+        return {
+          myVideosCount: 0,
+          totalLikes: 0,
+          followersCount: 0,
+          totalShares: 0,
+          activityLog: []
+        };
+      }
+
+      const myVideos = state.videos.filter((v) => v.handle === user.handle);
+      const totalLikes = myVideos.reduce((sum, vid) => {
+        const baseLikes = typeof vid.likes === 'number' ? vid.likes : 0;
+        const userLikedBonus = state.likedIds.has(vid.id) ? 1 : 0;
+        return sum + baseLikes + userLikedBonus;
+      }, 0);
+
+      const totalShares = myVideos.reduce((sum, vid) => {
+        return sum + (typeof vid.shares === 'number' ? vid.shares : 0);
+      }, 0);
+
+      const followersCount =
+        (user.baseFollowers || 0) +
+        (state.followedHandles.has(user.handle) ? 1 : 0) +
+        (user.incomingFollowers || 0);
+
+      const activityLog = Array.isArray(user.activityLog) ? user.activityLog : [];
+
+      return {
+        myVideosCount: myVideos.length,
+        totalLikes,
+        followersCount,
+        totalShares,
+        activityLog
+      };
+    }
+
+    // Record an engagement event (like, follow, or share) against the video owner's HCAKA account
+    function recordAccountEngagement(targetHandle, type, actorHandle, videoTitle = '') {
+      if (!targetHandle) return;
+      const ownerAccount = state.registeredUsers.find(
+        (u) => u.handle.toLowerCase() === targetHandle.toLowerCase()
+      );
+      if (!ownerAccount) return;
+
+      ownerAccount.activityLog = ownerAccount.activityLog || [];
+      if (type === 'follow') {
+        ownerAccount.incomingFollowers = (ownerAccount.incomingFollowers || 0) + 1;
+      }
+
+      const labelMap = {
+        like: `liked "${videoTitle || 'your video'}"`,
+        follow: 'started following your HCAKA account',
+        share: `shared "${videoTitle || 'your video'}"`
+      };
+
+      ownerAccount.activityLog.unshift({
+        id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+        type,
+        actor: actorHandle || '@global_viewer',
+        summary: labelMap[type] || 'interacted with your account',
+        time: 'Just now'
+      });
+
+      // Keep recent 20 events per account
+      if (ownerAccount.activityLog.length > 20) {
+        ownerAccount.activityLog.length = 20;
+      }
+
+      if (state.currentUser && state.currentUser.handle.toLowerCase() === targetHandle.toLowerCase()) {
+        renderAccountActivityPanel();
+      }
+    }
+
+    // Render live Likes, Followers, Shares & Recent Activity inside My Profile
+    function renderAccountActivityPanel() {
+      if (!dom.accountActivityPanel) return;
+
+      if (state.activeTab !== 'profile' || !state.currentUser) {
+        dom.accountActivityPanel.classList.add('hidden');
+        dom.accountActivityPanel.innerHTML = '';
+        return;
+      }
+
+      const stats = getAccountEngagementStats(state.currentUser);
+      dom.accountActivityPanel.classList.remove('hidden');
+
+      const recentEventsHtml =
+        stats.activityLog.length > 0
+          ? stats.activityLog
+              .slice(0, 3)
+              .map(
+                (item) => `
+                <div class="flex items-center justify-between text-[11px] py-1 border-t border-white/10 first:border-t-0">
+                  <span class="text-slate-200 truncate pr-2">
+                    <strong class="text-brand-cyan">${escapeHtml(item.actor)}</strong> ${escapeHtml(item.summary)}
+                  </span>
+                  <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(item.time)}</span>
+                </div>
+              `
+              )
+              .join('')
+          : `<div class="text-[11px] text-slate-400">When viewers like, follow, or share your uploaded videos, live updates appear right here in your HCAKA account.</div>`;
+
+      dom.accountActivityPanel.innerHTML = `
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-xs font-extrabold text-white truncate">${escapeHtml(state.currentUser.handle)}</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-brand-pink/20 text-brand-pink font-bold shrink-0">Account Stats</span>
+          </div>
+          <span class="text-[10px] text-slate-400 shrink-0">${stats.myVideosCount} ${stats.myVideosCount === 1 ? 'video' : 'videos'}</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 mb-2.5">
+          <div class="rounded-xl bg-brand-dark/90 border border-white/10 px-2.5 py-1.5 text-center">
+            <div class="text-sm font-black text-brand-pink">${formatCompactNumber(stats.totalLikes)}</div>
+            <div class="text-[10px] text-slate-400 font-medium">Likes</div>
+          </div>
+          <div class="rounded-xl bg-brand-dark/90 border border-white/10 px-2.5 py-1.5 text-center">
+            <div class="text-sm font-black text-brand-cyan">${formatCompactNumber(stats.followersCount)}</div>
+            <div class="text-[10px] text-slate-400 font-medium">Followers</div>
+          </div>
+          <div class="rounded-xl bg-brand-dark/90 border border-white/10 px-2.5 py-1.5 text-center">
+            <div class="text-sm font-black text-emerald-400">${formatCompactNumber(stats.totalShares)}</div>
+            <div class="text-[10px] text-slate-400 font-medium">Shares</div>
+          </div>
+        </div>
+        <div class="rounded-xl bg-brand-dark/75 border border-white/10 px-2.5 py-2 space-y-1">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Recent Account Activity</div>
+          ${recentEventsHtml}
+        </div>
+      `;
+    }
+
+    // Render Desktop Account Card & Sync Signed-In User UI
+    function renderAccountUI() {
+      const user = state.currentUser;
+
+      if (dom.commentUserAvatar) {
+        dom.commentUserAvatar.textContent = user ? getInitials(user.handle) : 'GUEST';
+      }
+
+      if (!dom.desktopAccountCard) return;
+
+      if (user) {
+        const stats = getAccountEngagementStats(user);
+        dom.desktopAccountCard.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-brand-cyan to-brand-pink flex items-center justify-center text-xs font-black text-white shrink-0">
+                  ${escapeHtml(getInitials(user.handle))}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-white truncate">${escapeHtml(user.displayName)}</div>
+                  <div class="text-[11px] text-brand-cyan truncate">${escapeHtml(user.handle)}</div>
+                </div>
+              </div>
+              <button id="signOutAccountBtn" type="button" class="px-2.5 py-1 rounded-lg bg-white/5 hover:bg-rose-500/20 hover:text-rose-200 text-[11px] font-semibold text-slate-300 border border-white/10 transition shrink-0">
+                Sign Out
+              </button>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 pt-2 border-t border-white/10 text-center">
+              <div class="rounded-lg bg-brand-dark/80 py-1.5">
+                <div class="text-xs font-extrabold text-brand-pink">${formatCompactNumber(stats.totalLikes)}</div>
+                <div class="text-[10px] text-slate-400">Likes</div>
+              </div>
+              <div class="rounded-lg bg-brand-dark/80 py-1.5">
+                <div class="text-xs font-extrabold text-brand-cyan">${formatCompactNumber(stats.followersCount)}</div>
+                <div class="text-[10px] text-slate-400">Followers</div>
+              </div>
+              <div class="rounded-lg bg-brand-dark/80 py-1.5">
+                <div class="text-xs font-extrabold text-emerald-400">${formatCompactNumber(stats.totalShares)}</div>
+                <div class="text-[10px] text-slate-400">Shares</div>
+              </div>
+            </div>
+          </div>
+        `;
+        document.getElementById('signOutAccountBtn')?.addEventListener('click', () => {
+          const oldHandle = state.currentUser?.handle;
+          state.currentUser = null;
+          if (state.activeTab === 'profile') {
+            state.activeTab = 'forYou';
+          }
+          renderFeed();
+          showToast(`Signed out of ${oldHandle || 'account'}`, 'cyan');
+        });
+      } else {
+        dom.desktopAccountCard.innerHTML = `
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-white">Creator Account</span>
+              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/30">Guest</span>
+            </div>
+            <p class="text-[11px] text-slate-400 leading-relaxed">
+              Sign up to claim your HCAKA handle and upload videos worldwide.
+            </p>
+            <div class="grid grid-cols-2 gap-2">
+              <button id="desktopOpenSignUpBtn" type="button" class="py-2 rounded-xl bg-gradient-to-r from-brand-cyan to-brand-pink text-white text-xs font-bold hover:brightness-110 transition">
+                Sign Up
+              </button>
+              <button id="desktopOpenSignInBtn" type="button" class="py-2 rounded-xl bg-white/10 hover:bg-white/15 text-slate-200 text-xs font-semibold transition">
+                Sign In
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('desktopOpenSignUpBtn')?.addEventListener('click', () => {
+          openAuthModal('signup', false);
+        });
+        document.getElementById('desktopOpenSignInBtn')?.addEventListener('click', () => {
+          openAuthModal('signin', false);
+        });
+      }
+    }
+
+    // Sync counters, tab indicators, and tag pills
+    function syncChromeUI(filteredVideos) {
+      renderAccountUI();
+      renderAccountActivityPanel();
+
+      const totalGlobal = state.videos.length;
+      const myUploadsCount = state.currentUser
+        ? state.videos.filter((v) => v.handle === state.currentUser.handle).length
+        : 0;
+      dom.globalVideoCounter.textContent = `${totalGlobal} ${totalGlobal === 1 ? 'clip' : 'clips'}`;
+      dom.mobileGlobalCount.textContent = state.currentUser
+        ? myUploadsCount > 0
+          ? `Profile (${myUploadsCount})`
+          : 'Profile'
+        : 'Sign Up';
+      dom.followingCountBadge.textContent = String(state.followedHandles.size);
+      if (dom.myUploadsCountBadge) {
+        dom.myUploadsCountBadge.textContent = state.currentUser ? String(myUploadsCount) : 'Guest';
+      }
+
+      const isForYou = state.activeTab === 'forYou';
+      const isFollowing = state.activeTab === 'following';
+      const isProfile = state.activeTab === 'profile';
+
+      dom.desktopFeedModeLabel.textContent = isForYou
+        ? 'For You'
+        : isFollowing
+          ? 'Following'
+          : state.currentUser
+            ? `${state.currentUser.handle} Clips`
+            : 'My HCAKA Clips';
+
+      // Desktop nav button styles
+      const activeDesktopClass = 'w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-semibold text-sm transition-all bg-white/10 text-white shadow-sm';
+      const inactiveDesktopClass = 'w-full flex items-center gap-3.5 px-4 py-3 rounded-xl font-medium text-sm text-slate-300 hover:bg-white/5 hover:text-white transition-all';
+
+      dom.navForYouDesktop.className = isForYou ? activeDesktopClass : inactiveDesktopClass;
+      dom.navFollowingDesktop.className = isFollowing ? activeDesktopClass : inactiveDesktopClass;
+      if (dom.navMyProfileDesktop) {
+        dom.navMyProfileDesktop.className = isProfile ? activeDesktopClass : inactiveDesktopClass;
+      }
+
+      // Mobile top switcher indicator
+      if (isForYou) {
+        dom.navForYouMobile.classList.add('text-white', 'font-bold');
+        dom.navForYouMobile.classList.remove('text-white/70', 'font-semibold');
+        dom.navFollowingMobile.classList.add('text-white/70', 'font-semibold');
+        dom.navFollowingMobile.classList.remove('text-white', 'font-bold');
+        dom.navForYouMobile.appendChild(dom.mobileActiveTabBar);
+      } else if (isFollowing) {
+        dom.navFollowingMobile.classList.add('text-white', 'font-bold');
+        dom.navFollowingMobile.classList.remove('text-white/70', 'font-semibold');
+        dom.navForYouMobile.classList.add('text-white/70', 'font-semibold');
+        dom.navForYouMobile.classList.remove('text-white', 'font-bold');
+        dom.navFollowingMobile.appendChild(dom.mobileActiveTabBar);
+      }
+
+      // Mobile bottom tab active highlights
+      dom.mobileTabHome.className = `flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 transition ${isForYou ? 'text-white' : 'text-slate-400 hover:text-white'}`;
+      dom.mobileTabFollowing.className = `flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 transition ${isFollowing ? 'text-white' : 'text-slate-400 hover:text-white'}`;
+      dom.mobileTabGlobal.className = `flex flex-col items-center justify-center gap-0.5 px-2.5 py-1 transition ${isProfile ? 'text-brand-cyan' : 'text-slate-400 hover:text-white'}`;
+
+      // Active tag pill & reset button
+      if (state.selectedTag) {
+        dom.desktopActiveTagPill.textContent = `#${state.selectedTag}`;
+        dom.desktopActiveTagPill.classList.remove('hidden');
+        dom.clearTagFilterBtn.classList.remove('hidden');
+      } else {
+        dom.desktopActiveTagPill.classList.add('hidden');
+        dom.clearTagFilterBtn.classList.add('hidden');
+      }
+
+      renderTrendingTags();
+    }
+
+    // Collect top trending tags across all global videos
+    function renderTrendingTags() {
+      const counts = new Map();
+      state.videos.forEach((vid) => {
+        (vid.tags || []).forEach((rawTag) => {
+          const tag = rawTag.toLowerCase().replace(/^#/, '');
+          if (!tag) return;
+          counts.set(tag, (counts.get(tag) || 0) + 1);
+        });
+      });
+
+      const sortedTags = Array.from(counts.entries())
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 8)
+        .map(([tag]) => tag);
+
+      const renderButtons = (container, closeModalOnSelect = false) => {
+        if (!container) return;
+        container.innerHTML = sortedTags
+          .map((tag) => {
+            const isActive = state.selectedTag === tag;
+            return `<button type="button" data-tag="${escapeHtml(tag)}" class="tag-chip-btn px-2.5 py-1 rounded-full text-xs font-semibold transition ${
+              isActive
+                ? 'bg-brand-cyan text-brand-dark shadow'
+                : 'bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10'
+            }">#${escapeHtml(tag)}</button>`;
+          })
+          .join('');
+
+        container.querySelectorAll('.tag-chip-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const tag = btn.getAttribute('data-tag');
+            state.selectedTag = state.selectedTag === tag ? null : tag;
+            state.activeVideoIndex = 0;
+            if (closeModalOnSelect) {
+              dom.mobileTagsModal.classList.add('hidden');
+            }
+            renderFeed();
+            if (state.selectedTag) {
+              showToast(`Filtered by #${state.selectedTag}`, 'cyan');
+            }
+          });
+        });
+      };
+
+      renderButtons(dom.trendingTagsContainer, false);
+      renderButtons(dom.mobileTrendingTagsContainer, true);
+    }
+
+    // Render all cards in the vertical feed
+    function renderFeed() {
+      const filtered = getFilteredVideos();
+      syncChromeUI(filtered);
+
+      if (filtered.length === 0) {
+        dom.videoFeedTrack.innerHTML = '';
+        dom.emptyFeedState.classList.remove('hidden');
+        if (state.activeTab === 'following') {
+          dom.emptyFeedTitle.textContent = 'Your Following feed is empty';
+          dom.emptyFeedDescription.textContent = 'Tap + on any creator in For You to follow them and see their HCAKA clips here.';
+        } else if (state.activeTab === 'profile') {
+          dom.emptyFeedTitle.textContent = state.currentUser
+            ? `No clips posted by ${state.currentUser.handle} yet`
+            : 'Create an HCAKA account to view your profile';
+          dom.emptyFeedDescription.textContent = state.currentUser
+            ? 'Upload your first video clip to broadcast it globally on HCAKA.'
+            : 'Sign up for a free creator account to upload and manage your clips.';
+        } else {
+          dom.emptyFeedTitle.textContent = `No clips found for #${state.selectedTag || 'filter'}`;
+          dom.emptyFeedDescription.textContent = 'Try clearing your tag filter or upload the first video with this tag.';
+        }
+        return;
+      }
+
+      dom.emptyFeedState.classList.add('hidden');
+
+      if (state.activeVideoIndex >= filtered.length) {
+        state.activeVideoIndex = 0;
+      }
+
+      dom.videoFeedTrack.innerHTML = filtered
+        .map((vid, idx) => createVideoCardHtml(vid, idx, filtered.length))
+        .join('');
+
+      attachCardEventListeners(filtered);
+
+      // Scroll to active index without smooth animation on initial/filter render
+      const targetEl = dom.videoFeedTrack.children[state.activeVideoIndex];
+      if (targetEl) {
+        dom.videoFeedTrack.scrollTop = targetEl.offsetTop;
+      }
+
+      updatePlaybackForActiveVideo(filtered);
+    }
+
+    // Build HTML markup for a single vertical video card
+    function createVideoCardHtml(vid, index, totalCount) {
+      const isLiked = state.likedIds.has(vid.id);
+      const isBookmarked = state.bookmarkedIds.has(vid.id);
+      const isFollowing = state.followedHandles.has(vid.handle);
+      const isLive = Boolean(vid.isLive);
+      const likeCountDisplay = vid.likes + (isLiked ? 1 : 0);
+      const bookmarkCountDisplay = (vid.bookmarks || 120) + (isBookmarked ? 1 : 0);
+      const tagsHtml = (vid.tags || [])
+        .map(
+          (t) =>
+            `<button type="button" data-inline-tag="${escapeHtml(t)}" class="inline-tag-btn font-bold text-white hover:text-brand-cyan transition mr-1.5">#${escapeHtml(t.replace(/^#/, ''))}</button>`
+        )
+        .join('');
+
+      return `
+        <article data-video-id="${escapeHtml(vid.id)}" data-index="${index}" class="video-card relative w-full h-full snap-start shrink-0 overflow-hidden bg-black flex items-center justify-center">
+          <!-- Ambient Gradient Backdrop (always visible behind or when no video source) -->
+          <div class="absolute inset-0 bg-gradient-to-br ${escapeHtml(vid.gradient || 'from-brand-pink/40 via-brand-card to-brand-cyan/30')} ambient-video-bg opacity-85"></div>
+
+          <!-- HTML5 Video / Live Camera Player -->
+          ${
+            vid.videoUrl || isLive
+              ? `<video
+                  ${vid.videoUrl ? `src="${escapeHtml(vid.videoUrl)}"` : ''}
+                  class="feed-video relative w-full h-full object-cover z-10"
+                  ${isLive ? 'autoplay' : 'loop'}
+                  playsinline
+                  ${state.isMuted ? 'muted' : ''}
+                  preload="metadata"
+                ></video>`
+              : ''
+          }
+
+          <!-- Double-Tap Heart Burst Animation Target -->
+          <div class="double-tap-heart pointer-events-none hidden absolute inset-0 z-30 items-center justify-center">
+            <svg class="w-28 h-28 text-brand-pink drop-shadow-[0_10px_25px_rgba(255,30,122,0.75)] animate-pop-heart" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+            </svg>
+          </div>
+
+          <!-- Play/Pause Center Indicator when paused by user -->
+          <div class="pause-indicator pointer-events-none hidden absolute inset-0 z-20 items-center justify-center bg-black/20">
+            <div class="w-16 h-16 rounded-full bg-black/60 backdrop-blur-sm flex items-center justify-center border border-white/20">
+              <svg class="w-8 h-8 text-white translate-x-0.5" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- Top Subtle Global Badge inside Card -->
+          <div class="hidden md:flex items-center justify-between absolute top-3 inset-x-3 z-20 pointer-events-none">
+            <div class="flex items-center gap-1.5">
+              ${
+                isLive
+                  ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-black uppercase tracking-wider bg-rose-600 text-white shadow flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full bg-white animate-ping"></span>
+                      LIVE • <span class="live-viewer-count">${formatCompactNumber(vid.viewers || 1)}</span> watching
+                    </span>`
+                  : ''
+              }
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-black/55 backdrop-blur-md border border-white/15 text-emerald-300 flex items-center gap-1.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                ${escapeHtml(vid.region || 'HCAKA Global')}
+              </span>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/55 backdrop-blur-md border border-white/10 text-slate-200">
+              ${index + 1} / ${totalCount}
+            </span>
+          </div>
+
+          ${
+            isLive
+              ? `<button type="button" id="endLiveBroadcastBtn" class="z-30 absolute top-14 md:top-12 left-3.5 px-3 py-1.5 rounded-full bg-rose-600/90 hover:bg-rose-600 text-white text-[11px] font-bold shadow-lg border border-white/20 transition">
+                  End LIVE
+                </button>`
+              : ''
+          }
+
+          <!-- Audio Mute / Unmute Button -->
+          <button
+            type="button"
+            aria-label="${state.isMuted ? 'Unmute video audio' : 'Mute video audio'}"
+            class="mute-toggle-btn z-30 absolute top-14 md:top-12 right-3.5 px-3 py-1.5 rounded-full bg-black/65 hover:bg-black/85 backdrop-blur-md border border-white/15 text-white text-[11px] font-bold flex items-center gap-1.5 shadow-lg transition active:scale-95"
+          >
+            ${
+              state.isMuted
+                ? `<svg class="w-3.5 h-3.5 text-brand-pink shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+                  </svg>
+                  <span>Muted</span>`
+                : `<svg class="w-3.5 h-3.5 text-brand-cyan shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+                  </svg>
+                  <span>Sound On</span>`
+            }
+          </button>
+
+          <!-- Bottom Gradient Scrim for Legibility -->
+          <div class="pointer-events-none absolute inset-x-0 bottom-0 h-64 bg-gradient-to-t from-black/95 via-black/55 to-transparent z-20"></div>
+
+          <!-- Bottom-Left Creator Info, Title, Caption & Sound -->
+          <div class="absolute bottom-4 left-3.5 right-20 z-20 space-y-2">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="text-sm font-extrabold text-white drop-shadow">${escapeHtml(vid.handle)}</span>
+              <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-brand-cyan text-brand-dark shadow" title="Verified HCAKA Creator">
+                <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" stroke-width="3.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              ${
+                vid.region
+                  ? `<span class="md:hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-white/15 text-slate-200">${escapeHtml(vid.region)}</span>`
+                  : ''
+              }
+            </div>
+
+            <h2 class="text-[15px] font-bold text-white leading-snug drop-shadow">
+              ${escapeHtml(vid.title)}
+            </h2>
+
+            ${
+              vid.caption
+                ? `<p class="text-xs text-slate-200/95 leading-relaxed line-clamp-2 drop-shadow">${escapeHtml(vid.caption)}</p>`
+                : ''
+            }
+
+            ${tagsHtml ? `<div class="text-xs leading-relaxed">${tagsHtml}</div>` : ''}
+
+            <div class="flex items-center gap-2 pt-0.5 text-xs text-white/90 font-medium">
+              <svg class="w-3.5 h-3.5 text-brand-cyan shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z" />
+              </svg>
+              <span class="truncate max-w-[210px]">${escapeHtml(vid.sound || `Original Audio — ${vid.handle}`)}</span>
+            </div>
+          </div>
+
+          <!-- Right Action Stack (Avatar + Follow, Like, Comment, Bookmark, Share, Spinning Disc) -->
+          <div class="absolute bottom-4 right-3 z-20 flex flex-col items-center gap-3.5">
+
+            <!-- Creator Avatar + Follow Button -->
+            <div class="relative mb-1">
+              <div class="w-11 h-11 rounded-full bg-gradient-to-tr ${escapeHtml(vid.avatarGradient || 'from-brand-cyan to-brand-pink')} p-[2px] shadow-lg">
+                <div class="w-full h-full rounded-full bg-brand-dark flex items-center justify-center text-xs font-extrabold text-white">
+                  ${escapeHtml(getInitials(vid.handle))}
+                </div>
+              </div>
+              <button
+                type="button"
+                data-follow-handle="${escapeHtml(vid.handle)}"
+                aria-label="${isFollowing ? 'Unfollow creator' : 'Follow creator'}"
+                class="follow-btn -bottom-2 left-1/2 -translate-x-1/2 absolute w-5 h-5 rounded-full flex items-center justify-center text-white shadow-md transition transform active:scale-90 ${
+                  isFollowing ? 'bg-emerald-500' : 'bg-brand-pink hover:scale-110'
+                }"
+              >
+                ${
+                  isFollowing
+                    ? `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>`
+                    : `<svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                      </svg>`
+                }
+              </button>
+            </div>
+
+            <!-- Like Button -->
+            <button
+              type="button"
+              data-like-id="${escapeHtml(vid.id)}"
+              class="like-btn flex flex-col items-center gap-0.5 group active:scale-90 transition"
+              aria-label="Like video"
+            >
+              <div class="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/10 flex items-center justify-center transition">
+                <svg class="w-5 h-5 transition-transform duration-200 ${isLiked ? 'text-brand-pink scale-110' : 'text-white group-hover:scale-105'}" fill="${isLiked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </div>
+              <span class="like-count text-[11px] font-bold text-white drop-shadow">${formatCompactNumber(likeCountDisplay)}</span>
+            </button>
+
+            <!-- Comment Button -->
+            <button
+              type="button"
+              data-comment-id="${escapeHtml(vid.id)}"
+              class="comment-btn flex flex-col items-center gap-0.5 group active:scale-90 transition"
+              aria-label="Open comments"
+            >
+              <div class="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/10 flex items-center justify-center transition group-hover:scale-105">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+              </div>
+              <span class="comment-count text-[11px] font-bold text-white drop-shadow">${formatCompactNumber((vid.comments || []).length)}</span>
+            </button>
+
+            <!-- Bookmark Button -->
+            <button
+              type="button"
+              data-bookmark-id="${escapeHtml(vid.id)}"
+              class="bookmark-btn flex flex-col items-center gap-0.5 group active:scale-90 transition"
+              aria-label="Bookmark video"
+            >
+              <div class="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/10 flex items-center justify-center transition group-hover:scale-105">
+                <svg class="w-5 h-5 transition-transform ${isBookmarked ? 'text-amber-400 scale-110' : 'text-white'}" fill="${isBookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.1" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
+                </svg>
+              </div>
+              <span class="bookmark-count text-[11px] font-bold text-white drop-shadow">${formatCompactNumber(bookmarkCountDisplay)}</span>
+            </button>
+
+            <!-- Share Button -->
+            <button
+              type="button"
+              data-share-id="${escapeHtml(vid.id)}"
+              class="share-btn flex flex-col items-center gap-0.5 group active:scale-90 transition"
+              aria-label="Share video"
+            >
+              <div class="w-10 h-10 rounded-full bg-black/45 hover:bg-black/65 backdrop-blur-md border border-white/10 flex items-center justify-center transition group-hover:scale-105">
+                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                </svg>
+              </div>
+              <span class="share-count text-[11px] font-bold text-white drop-shadow">${formatCompactNumber(vid.shares || 0)}</span>
+            </button>
+
+            <!-- Download Video / Pic Button -->
+            <button
+              type="button"
+              data-download-id="${escapeHtml(vid.id)}"
+              class="download-btn flex flex-col items-center gap-0.5 group active:scale-90 transition"
+              aria-label="Download video or pic"
+            >
+              <div class="w-10 h-10 rounded-full bg-black/45 hover:bg-brand-cyan/30 backdrop-blur-md border border-white/10 flex items-center justify-center transition group-hover:scale-105">
+                <svg class="w-5 h-5 text-brand-cyan" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                </svg>
+              </div>
+              <span class="text-[11px] font-bold text-white drop-shadow">Save</span>
+            </button>
+
+            <!-- Spinning HCAKA Vinyl Disc -->
+            <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-slate-900 via-slate-700 to-slate-900 border-2 border-brand-cyan/40 flex items-center justify-center animate-spin-slow shadow-lg mt-0.5">
+              <div class="w-4 h-4 rounded-full bg-gradient-to-tr from-brand-cyan to-brand-pink"></div>
+            </div>
+
+          </div>
+        </article>
+      `;
+    }
+
+    // Attach tap/click/double-tap interactions to rendered video cards
+    function attachCardEventListeners(filteredVideos) {
+      const cards = dom.videoFeedTrack.querySelectorAll('.video-card');
+
+      cards.forEach((card) => {
+        const videoId = card.getAttribute('data-video-id');
+        const videoEl = card.querySelector('.feed-video');
+        const pauseIndicator = card.querySelector('.pause-indicator');
+        const heartOverlay = card.querySelector('.double-tap-heart');
+        let lastTapTime = 0;
+        let singleTapTimer = null;
+
+        // Tap video stage: single tap toggles play/pause, double tap triggers like + heart animation
+        card.addEventListener('click', (e) => {
+          // Ignore clicks on buttons or action stack
+          if (e.target.closest('button')) return;
+
+          const now = Date.now();
+          const timeSinceLastTap = now - lastTapTime;
+          lastTapTime = now;
+
+          if (timeSinceLastTap < 280) {
+            // Double tap detected
+            if (singleTapTimer) clearTimeout(singleTapTimer);
+            triggerDoubleTapLike(videoId, card, heartOverlay);
+          } else {
+            // Delay single tap slightly to distinguish double tap
+            singleTapTimer = setTimeout(() => {
+              if (!videoEl) return;
+              if (videoEl.paused) {
+                videoEl.play().catch(() => {});
+                pauseIndicator?.classList.add('hidden');
+                pauseIndicator?.classList.remove('flex');
+              } else {
+                videoEl.pause();
+                pauseIndicator?.classList.remove('hidden');
+                pauseIndicator?.classList.add('flex');
+              }
+            }, 220);
+          }
+        });
+
+        // Mute toggle
+        const muteBtn = card.querySelector('.mute-toggle-btn');
+        muteBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          state.isMuted = !state.isMuted;
+          applyMuteStateToAllVideos();
+          if (!state.isMuted && videoEl && !videoEl.srcObject) {
+            videoEl.muted = false;
+            videoEl.play().catch(() => {});
+          }
+          renderFeed();
+          showToast(state.isMuted ? 'Audio muted' : 'Sound on', 'cyan');
+        });
+
+        // Like button
+        const likeBtn = card.querySelector('.like-btn');
+        likeBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleLike(videoId);
+        });
+
+        // Bookmark button
+        const bookmarkBtn = card.querySelector('.bookmark-btn');
+        bookmarkBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleBookmark(videoId);
+        });
+
+        // Follow button
+        const followBtn = card.querySelector('.follow-btn');
+        followBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const handle = followBtn.getAttribute('data-follow-handle');
+          toggleFollow(handle);
+        });
+
+        // Comment button
+        const commentBtn = card.querySelector('.comment-btn');
+        commentBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          openCommentsDrawer(videoId);
+        });
+
+        // Share button
+        const shareBtn = card.querySelector('.share-btn');
+        shareBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          shareVideo(videoId);
+        });
+
+        // Download video or pic button
+        const downloadBtn = card.querySelector('.download-btn');
+        downloadBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          downloadMediaItem(videoId, card);
+        });
+
+        // Inline tag click
+        card.querySelectorAll('.inline-tag-btn').forEach((tagBtn) => {
+          tagBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const rawTag = tagBtn.getAttribute('data-inline-tag') || '';
+            const cleanTag = rawTag.replace(/^#/, '').toLowerCase();
+            state.selectedTag = state.selectedTag === cleanTag ? null : cleanTag;
+            state.activeVideoIndex = 0;
+            renderFeed();
+            showToast(state.selectedTag ? `Filtering by #${state.selectedTag}` : 'Showing all tags', 'cyan');
+          });
+        });
+
+        // Graceful fallback if external video stream fails to load in restricted network environments
+        if (videoEl) {
+          videoEl.addEventListener('error', () => {
+            videoEl.classList.add('hidden');
+          });
+        }
+
+        // End active LIVE broadcast button if present on this card
+        const endLiveBtn = card.querySelector('#endLiveBroadcastBtn');
+        endLiveBtn?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          stopLiveBroadcast();
+        });
+      });
+    }
+
+    function applyMuteStateToAllVideos() {
+      dom.videoFeedTrack.querySelectorAll('.feed-video').forEach((vidEl) => {
+        if (vidEl.srcObject) {
+          vidEl.muted = true;
+          return;
+        }
+        vidEl.muted = state.isMuted;
+        if (!state.isMuted) {
+          vidEl.play().catch(() => {});
+        }
+      });
+    }
+
+    // Play active video and pause inactive ones
+    function updatePlaybackForActiveVideo(filteredVideos) {
+      const cards = dom.videoFeedTrack.querySelectorAll('.video-card');
+      cards.forEach((card, idx) => {
+        const videoEl = card.querySelector('.feed-video');
+        const pauseIndicator = card.querySelector('.pause-indicator');
+        if (!videoEl) return;
+
+        if (idx === state.activeVideoIndex) {
+          if (videoEl.srcObject) {
+            videoEl.muted = true;
+          } else {
+            videoEl.muted = state.isMuted;
+          }
+          pauseIndicator?.classList.add('hidden');
+          pauseIndicator?.classList.remove('flex');
+          videoEl.play().catch(() => {
+            // Autoplay with sound may be blocked by browser policy until user interacts
+          });
+        } else {
+          if (!videoEl.srcObject) {
+            videoEl.pause();
+            videoEl.currentTime = 0;
+          }
+        }
+      });
+
+      const currentList = filteredVideos || getFilteredVideos();
+      dom.prevVideoBtn.disabled = currentList.length <= 1 || state.activeVideoIndex <= 0;
+      dom.nextVideoBtn.disabled = currentList.length <= 1 || state.activeVideoIndex >= currentList.length - 1;
+    }
+
+    // Like / Unlike video
+    function toggleLike(videoId) {
+      const vid = state.videos.find((v) => v.id === videoId);
+      if (state.likedIds.has(videoId)) {
+        state.likedIds.delete(videoId);
+      } else {
+        state.likedIds.add(videoId);
+        recordAccountEngagement(
+          vid?.handle,
+          'like',
+          state.currentUser ? state.currentUser.handle : '@global_viewer',
+          vid?.title
+        );
+      }
+      refreshSingleCardMetrics(videoId);
+      renderAccountUI();
+    }
+
+    // Bookmark / Save video
+    function toggleBookmark(videoId) {
+      if (state.bookmarkedIds.has(videoId)) {
+        state.bookmarkedIds.delete(videoId);
+        showToast('Removed from Saved', 'cyan');
+      } else {
+        state.bookmarkedIds.add(videoId);
+        showToast('Saved to HCAKA Favorites', 'emerald');
+      }
+      refreshSingleCardMetrics(videoId);
+    }
+
+    // Double-tap heart animation & auto-like
+    function triggerDoubleTapLike(videoId, card, heartOverlay) {
+      if (!state.likedIds.has(videoId)) {
+        state.likedIds.add(videoId);
+        refreshSingleCardMetrics(videoId);
+      }
+
+      if (heartOverlay) {
+        heartOverlay.classList.remove('hidden');
+        heartOverlay.classList.add('flex');
+        const svg = heartOverlay.querySelector('svg');
+        if (svg) {
+          svg.style.animation = 'none';
+          void svg.offsetWidth;
+          svg.style.animation = '';
+        }
+        setTimeout(() => {
+          heartOverlay.classList.add('hidden');
+          heartOverlay.classList.remove('flex');
+        }, 860);
+      }
+    }
+
+    // Update like / comment / share counts on a specific card without re-rendering video playback
+    function refreshSingleCardMetrics(videoId) {
+      const vid = state.videos.find((v) => v.id === videoId);
+      if (!vid) return;
+
+      const card = dom.videoFeedTrack.querySelector(`.video-card[data-video-id="${CSS.escape(videoId)}"]`);
+      if (!card) return;
+
+      const isLiked = state.likedIds.has(videoId);
+      const isBookmarked = state.bookmarkedIds.has(videoId);
+      const likeCountEl = card.querySelector('.like-count');
+      const likeSvg = card.querySelector('.like-btn svg');
+      if (likeCountEl) {
+        likeCountEl.textContent = formatCompactNumber(vid.likes + (isLiked ? 1 : 0));
+      }
+      if (likeSvg) {
+        likeSvg.setAttribute('fill', isLiked ? 'currentColor' : 'none');
+        likeSvg.className = `w-5 h-5 transition-transform duration-200 ${
+          isLiked ? 'text-brand-pink scale-110' : 'text-white group-hover:scale-105'
+        }`;
+      }
+
+      const bookmarkCountEl = card.querySelector('.bookmark-count');
+      const bookmarkSvg = card.querySelector('.bookmark-btn svg');
+      if (bookmarkCountEl) {
+        bookmarkCountEl.textContent = formatCompactNumber((vid.bookmarks || 120) + (isBookmarked ? 1 : 0));
+      }
+      if (bookmarkSvg) {
+        bookmarkSvg.setAttribute('fill', isBookmarked ? 'currentColor' : 'none');
+        bookmarkSvg.className = `w-5 h-5 transition-transform ${
+          isBookmarked ? 'text-amber-400 scale-110' : 'text-white'
+        }`;
+      }
+
+      const commentCountEl = card.querySelector('.comment-count');
+      if (commentCountEl) {
+        commentCountEl.textContent = formatCompactNumber((vid.comments || []).length);
+      }
+
+      const shareCountEl = card.querySelector('.share-count');
+      if (shareCountEl) {
+        shareCountEl.textContent = formatCompactNumber(vid.shares || 0);
+      }
+    }
+
+    // Follow / Unfollow creator
+    function toggleFollow(handle) {
+      if (!handle) return;
+      if (state.followedHandles.has(handle)) {
+        state.followedHandles.delete(handle);
+        showToast(`Unfollowed ${handle}`, 'cyan');
+      } else {
+        state.followedHandles.add(handle);
+        recordAccountEngagement(
+          handle,
+          'follow',
+          state.currentUser ? state.currentUser.handle : '@global_viewer'
+        );
+        showToast(`Following ${handle}`, 'emerald');
+      }
+      dom.followingCountBadge.textContent = String(state.followedHandles.size);
+      renderAccountUI();
+
+      if (state.activeTab === 'following') {
+        renderFeed();
+      }
+    }
+
+    // Share video action
+    function shareVideo(videoId) {
+      const vid = state.videos.find((v) => v.id === videoId);
+      if (!vid) return;
+      vid.shares = (vid.shares || 0) + 1;
+      recordAccountEngagement(
+        vid.handle,
+        'share',
+        state.currentUser ? state.currentUser.handle : '@global_viewer',
+        vid.title
+      );
+      refreshSingleCardMetrics(videoId);
+      renderAccountUI();
+
+      // Copy shareable link via execCommand fallback for sandboxed iframes
+      const shareText = `${vid.title} by ${vid.handle} on HCAKA Global Feed`;
+      try {
+        const tempInput = document.createElement('input');
+        tempInput.value = shareText;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+      } catch (_) {
+        // Ignore clipboard errors in restricted environments
+      }
+
+      showToast('Share link copied & sent to HCAKA stream!', 'cyan');
+    }
+
+    // Trigger browser file download helper
+    function triggerBrowserDownload(href, filename) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.download = filename;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Download video file or capture/download pic from feed card
+    function downloadMediaItem(videoId, card) {
+      const vid = state.videos.find((v) => v.id === videoId);
+      if (!vid) return;
+
+      const safeSlug = (vid.title || 'hcaka-media')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '') || 'hcaka-media';
+
+      const videoEl = card?.querySelector('.feed-video');
+
+      // If it's a photo/pic post, download the image directly or render an HCAKA pic card
+      if (vid.mediaType === 'image' && vid.imageUrl) {
+        triggerBrowserDownload(vid.imageUrl, `${safeSlug}.png`);
+        showToast(`Downloading pic "${vid.title}"...`, 'emerald');
+        return;
+      }
+
+      // If video has a real videoUrl, download it (or capture current frame if blob/CORS blocks direct download)
+      if (vid.videoUrl) {
+        triggerBrowserDownload(vid.videoUrl, `${safeSlug}.mp4`);
+        showToast(`Downloading video "${vid.title}"...`, 'emerald');
+        return;
+      }
+
+      // Fallback: capture a PNG pic from the video frame or generate an HCAKA pic card
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 720;
+        canvas.height = 1280;
+        const ctx = canvas.getContext('2d');
+        if (ctx) {
+          const grad = ctx.createLinearGradient(0, 0, 720, 1280);
+          grad.addColorStop(0, '#090D18');
+          grad.addColorStop(0.5, '#1E1B4B');
+          grad.addColorStop(1, '#FF1E7A');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          if (videoEl && videoEl.readyState >= 2 && videoEl.videoWidth > 0) {
+            ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+          }
+
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+          ctx.fillRect(0, canvas.height - 220, canvas.width, 220);
+          ctx.fillStyle = '#FFFFFF';
+          ctx.font = 'bold 34px Inter, sans-serif';
+          ctx.fillText(vid.handle || '@hcaka', 36, canvas.height - 140);
+          ctx.font = '600 28px Inter, sans-serif';
+          ctx.fillStyle = '#00E5FF';
+          ctx.fillText((vid.title || 'HCAKA Moment').slice(0, 42), 36, canvas.height - 85);
+
+          const dataUrl = canvas.toDataURL('image/png');
+          triggerBrowserDownload(dataUrl, `${safeSlug}-pic.png`);
+          showToast(`Saved pic snapshot of "${vid.title}"!`, 'emerald');
+          return;
+        }
+      } catch (_) {
+        // Fallback if canvas is tainted by cross-origin stream
+      }
+
+      showToast('Unable to download this stream in browser sandbox', 'pink');
+    }
+
+    // Comments Drawer Logic
+    function openCommentsDrawer(videoId) {
+      const vid = state.videos.find((v) => v.id === videoId);
+      if (!vid) return;
+      state.activeCommentsVideoId = videoId;
+      renderCommentsList(vid);
+      dom.commentsDrawerBackdrop.classList.remove('hidden');
+      dom.commentsDrawer.classList.remove('hidden');
+      setTimeout(() => {
+        dom.commentInput.focus();
+      }, 120);
+    }
+
+    function closeCommentsDrawer() {
+      state.activeCommentsVideoId = null;
+      dom.commentsDrawer.classList.add('hidden');
+      dom.commentsDrawerBackdrop.classList.add('hidden');
+    }
+
+    function renderCommentsList(vid) {
+      const comments = vid.comments || [];
+      dom.commentsDrawerTitle.textContent = `${comments.length} ${comments.length === 1 ? 'comment' : 'comments'}`;
+
+      if (comments.length === 0) {
+        dom.commentsList.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-10 text-slate-400">
+            <p class="text-sm font-semibold text-slate-300">No comments yet</p>
+            <p class="text-xs mt-1">Start the conversation on ${escapeHtml(vid.handle)}'s clip.</p>
+          </div>
+        `;
+        return;
+      }
+
+      dom.commentsList.innerHTML = comments
+        .map(
+          (c) => `
+          <div class="flex items-start gap-3">
+            <div class="w-8 h-8 rounded-full bg-white/10 border border-white/10 flex items-center justify-center text-[11px] font-bold text-brand-cyan shrink-0">
+              ${escapeHtml(getInitials(c.author))}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-200">${escapeHtml(c.author)}</span>
+                <span class="text-[10px] text-slate-500">${escapeHtml(c.time || 'Just now')}</span>
+              </div>
+              <p class="text-xs text-slate-300 mt-0.5 break-words leading-relaxed">${escapeHtml(c.text)}</p>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    dom.commentForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!state.activeCommentsVideoId) return;
+      const text = dom.commentInput.value.trim();
+      if (!text) return;
+
+      const vid = state.videos.find((v) => v.id === state.activeCommentsVideoId);
+      if (!vid) return;
+
+      vid.comments = vid.comments || [];
+      vid.comments.unshift({
+        id: `c-${Date.now()}`,
+        author: state.currentUser ? state.currentUser.handle : '@guest_viewer',
+        text,
+        time: 'Just now'
+      });
+
+      dom.commentInput.value = '';
+      renderCommentsList(vid);
+      refreshSingleCardMetrics(vid.id);
+      dom.commentsList.scrollTop = 0;
+    });
+
+    dom.closeCommentsBtn.addEventListener('click', closeCommentsDrawer);
+    dom.commentsDrawerBackdrop.addEventListener('click', closeCommentsDrawer);
+
+    // Scroll / Step Navigation between videos
+    function navigateToIndex(nextIdx) {
+      const filtered = getFilteredVideos();
+      if (filtered.length === 0) return;
+      const clamped = Math.max(0, Math.min(filtered.length - 1, nextIdx));
+      state.activeVideoIndex = clamped;
+
+      const targetCard = dom.videoFeedTrack.children[clamped];
+      if (targetCard) {
+        targetCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      updatePlaybackForActiveVideo(filtered);
+    }
+
+    // Detect active card during vertical scroll
+    let scrollDebounce = null;
+    dom.videoFeedTrack.addEventListener('scroll', () => {
+      if (scrollDebounce) clearTimeout(scrollDebounce);
+      scrollDebounce = setTimeout(() => {
+        const filtered = getFilteredVideos();
+        if (filtered.length === 0) return;
+        const trackHeight = dom.videoFeedTrack.clientHeight || 1;
+        const approxIndex = Math.round(dom.videoFeedTrack.scrollTop / trackHeight);
+        const clamped = Math.max(0, Math.min(filtered.length - 1, approxIndex));
+        if (clamped !== state.activeVideoIndex) {
+          state.activeVideoIndex = clamped;
+          updatePlaybackForActiveVideo(filtered);
+        }
+      }, 90);
+    });
+
+    dom.prevVideoBtn.addEventListener('click', () => navigateToIndex(state.activeVideoIndex - 1));
+    dom.nextVideoBtn.addEventListener('click', () => navigateToIndex(state.activeVideoIndex + 1));
+
+    // Keyboard shortcuts (Up/Down arrows to navigate, Space to toggle play/pause)
+    document.addEventListener('keydown', (e) => {
+      const isTyping = ['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName);
+      if (isTyping) {
+        if (e.key === 'Escape') {
+          if (!dom.uploadModal.classList.contains('hidden')) closeUploadModal();
+          if (!dom.commentsDrawer.classList.contains('hidden')) closeCommentsDrawer();
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        navigateToIndex(state.activeVideoIndex + 1);
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        navigateToIndex(state.activeVideoIndex - 1);
+      } else if (e.key === ' ') {
+        const filtered = getFilteredVideos();
+        const activeCard = dom.videoFeedTrack.children[state.activeVideoIndex];
+        const vidEl = activeCard?.querySelector('.feed-video');
+        if (vidEl && filtered.length > 0) {
+          e.preventDefault();
+          if (vidEl.paused) vidEl.play().catch(() => {});
+          else vidEl.pause();
+        }
+      } else if (e.key === 'Escape') {
+        closeUploadModal();
+        closeCommentsDrawer();
+        dom.mobileTagsModal.classList.add('hidden');
+      }
+    });
+
+    // Tab Switching (For You / Following)
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      state.activeVideoIndex = 0;
+      renderFeed();
+    }
+
+    dom.navForYouDesktop.addEventListener('click', () => switchTab('forYou'));
+    dom.navFollowingDesktop.addEventListener('click', () => switchTab('following'));
+    dom.navMyProfileDesktop?.addEventListener('click', () => {
+      if (!state.currentUser) {
+        openAuthModal('signup', false, 'Create your HCAKA account to access your creator profile.');
+        return;
+      }
+      switchTab('profile');
+    });
+    dom.navForYouMobile.addEventListener('click', () => switchTab('forYou'));
+    dom.navFollowingMobile.addEventListener('click', () => switchTab('following'));
+    dom.mobileTabHome.addEventListener('click', () => switchTab('forYou'));
+    dom.mobileTabFollowing.addEventListener('click', () => switchTab('following'));
+    dom.mobileTabGlobal.addEventListener('click', () => {
+      if (!state.currentUser) {
+        openAuthModal('signup', false, 'Sign up for an HCAKA account to create your profile and upload clips.');
+        return;
+      }
+      switchTab('profile');
+      showToast(`Viewing ${state.currentUser.handle}'s profile`, 'cyan');
+    });
+    dom.brandHomeBtn.addEventListener('click', () => {
+      state.activeTab = 'forYou';
+      state.selectedTag = null;
+      state.activeVideoIndex = 0;
+      renderFeed();
+    });
+    dom.mobileBrandLogoBtn?.addEventListener('click', () => {
+      state.activeTab = 'forYou';
+      state.selectedTag = null;
+      state.activeVideoIndex = 0;
+      renderFeed();
+    });
+    dom.emptySwitchToForYouBtn.addEventListener('click', () => {
+      state.activeTab = 'forYou';
+      state.selectedTag = null;
+      state.activeVideoIndex = 0;
+      renderFeed();
+    });
+    dom.clearTagFilterBtn.addEventListener('click', () => {
+      state.selectedTag = null;
+      state.activeVideoIndex = 0;
+      renderFeed();
+    });
+
+    // Mobile Tags Modal
+    dom.mobileTabExplore.addEventListener('click', () => {
+      dom.mobileTagsModal.classList.remove('hidden');
+    });
+    dom.closeMobileTagsBtn.addEventListener('click', () => {
+      dom.mobileTagsModal.classList.add('hidden');
+    });
+    dom.mobileClearTagBtn.addEventListener('click', () => {
+      state.selectedTag = null;
+      state.activeVideoIndex = 0;
+      dom.mobileTagsModal.classList.add('hidden');
+      renderFeed();
+    });
+
+    // Account Sign Up & Sign In Modal Logic
+    function switchAuthMode(mode) {
+      const isSignUp = mode === 'signup';
+      dom.signUpErrorBanner.classList.add('hidden');
+      dom.signInErrorBanner.classList.add('hidden');
+
+      if (isSignUp) {
+        dom.authModalTitle.textContent = 'Create Your HCAKA Account';
+        dom.authModalSubtitle.textContent = 'Sign up to publish videos to the global feed';
+        dom.authTabSignUp.className = 'py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-brand-cyan/20 to-brand-pink/20 text-white border border-white/15 transition';
+        dom.authTabSignIn.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+        dom.signUpForm.classList.remove('hidden');
+        dom.signInForm.classList.add('hidden');
+      } else {
+        dom.authModalTitle.textContent = 'Sign In to HCAKA';
+        dom.authModalSubtitle.textContent = 'Welcome back! Sign in to upload and manage clips';
+        dom.authTabSignIn.className = 'py-2 rounded-lg text-xs font-bold bg-gradient-to-r from-brand-cyan/20 to-brand-pink/20 text-white border border-white/15 transition';
+        dom.authTabSignUp.className = 'py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition';
+        dom.signInForm.classList.remove('hidden');
+        dom.signUpForm.classList.add('hidden');
+        renderSavedAccountsList();
+      }
+    }
+
+    function renderSavedAccountsList() {
+      if (!dom.savedAccountsQuickList) return;
+      if (state.registeredUsers.length === 0) {
+        dom.savedAccountsQuickList.innerHTML = `
+          <p class="text-[11px] text-slate-400 text-center">No accounts registered yet in this session. Switch to <button type="button" id="inlineGoToSignUpBtn" class="text-brand-cyan font-semibold hover:underline">New Account (Sign Up)</button>.</p>
+        `;
+        document.getElementById('inlineGoToSignUpBtn')?.addEventListener('click', () => switchAuthMode('signup'));
+        return;
+      }
+
+      dom.savedAccountsQuickList.innerHTML = `
+        <div class="text-[11px] font-semibold text-slate-400">Quick Sign-In (Registered Accounts):</div>
+        <div class="space-y-1.5">
+          ${state.registeredUsers
+            .map(
+              (acc) => `
+              <button type="button" data-quick-handle="${escapeHtml(acc.handle)}" class="quick-signin-btn w-full flex items-center justify-between px-3 py-2 rounded-xl bg-brand-dark hover:bg-white/10 border border-white/10 text-left transition">
+                <div>
+                  <div class="text-xs font-bold text-white">${escapeHtml(acc.displayName)}</div>
+                  <div class="text-[11px] text-brand-cyan">${escapeHtml(acc.handle)} • ${escapeHtml(acc.email)}</div>
+                </div>
+                <span class="text-[11px] font-semibold text-slate-300">Use →</span>
+              </button>
+            `
+            )
+            .join('')}
+        </div>
+      `;
+
+      dom.savedAccountsQuickList.querySelectorAll('.quick-signin-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const handle = btn.getAttribute('data-quick-handle');
+          const found = state.registeredUsers.find((u) => u.handle === handle);
+          if (!found) return;
+          completeAuthentication(found, `Signed in as ${found.handle}`);
+        });
+      });
+    }
+
+    function openAuthModal(mode = 'signup', continueToUpload = false, noticeMessage = '') {
+      state.pendingUploadAfterAuth = continueToUpload;
+      if (noticeMessage) {
+        dom.authNoticeText.textContent = noticeMessage;
+        dom.authNoticeBanner.classList.remove('hidden');
+      } else {
+        dom.authNoticeBanner.classList.add('hidden');
+      }
+      switchAuthMode(mode);
+      dom.authModal.classList.remove('hidden');
+    }
+
+    function closeAuthModal() {
+      dom.authModal.classList.add('hidden');
+      state.pendingUploadAfterAuth = false;
+    }
+
+    function completeAuthentication(userObj, toastMsg) {
+      state.currentUser = userObj;
+      const shouldOpenUpload = state.pendingUploadAfterAuth;
+      closeAuthModal();
+      renderFeed();
+      showToast(toastMsg, 'emerald');
+      if (shouldOpenUpload) {
+        openUploadModal();
+      }
+    }
+
+    dom.authTabSignUp.addEventListener('click', () => switchAuthMode('signup'));
+    dom.authTabSignIn.addEventListener('click', () => switchAuthMode('signin'));
+    dom.closeAuthModalBtn.addEventListener('click', closeAuthModal);
+
+    // Handle New User Sign-Up Form Submission
+    dom.signUpForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      dom.signUpErrorBanner.classList.add('hidden');
+
+      const displayName = dom.signUpNameInput.value.trim();
+      let rawHandle = dom.signUpHandleInput.value.trim().toLowerCase().replace(/\s+/g, '_');
+      const email = dom.signUpEmailInput.value.trim().toLowerCase();
+      const password = dom.signUpPasswordInput.value;
+      const region = dom.signUpRegionInput.value.trim() || 'Global Community';
+
+      if (!displayName || !rawHandle || !email || !password) {
+        dom.signUpErrorBanner.textContent = 'Please complete all required fields to create your account.';
+        dom.signUpErrorBanner.classList.remove('hidden');
+        return;
+      }
+
+      const handle = rawHandle.startsWith('@') ? rawHandle : `@${rawHandle}`;
+      if (handle.length < 3) {
+        dom.signUpErrorBanner.textContent = 'Creator handle must be at least 2 characters long.';
+        dom.signUpErrorBanner.classList.remove('hidden');
+        return;
+      }
+
+      const duplicate = state.registeredUsers.find(
+        (u) => u.handle.toLowerCase() === handle.toLowerCase() || u.email === email
+      );
+      if (duplicate) {
+        dom.signUpErrorBanner.textContent = 'An account with that handle or email already exists. Please sign in or pick another handle.';
+        dom.signUpErrorBanner.classList.remove('hidden');
+        return;
+      }
+
+      const newUser = {
+        id: `user-${Date.now()}`,
+        displayName,
+        handle,
+        email,
+        password,
+        region,
+        baseFollowers: 0,
+        incomingFollowers: 0,
+        activityLog: [],
+        createdAt: new Date().toISOString()
+      };
+
+      state.registeredUsers.push(newUser);
+      dom.signUpForm.reset();
+      completeAuthentication(newUser, `Welcome to HCAKA, ${newUser.handle}! Account created.`);
+    });
+
+    // Handle Returning User Sign-In Form Submission
+    dom.signInForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      dom.signInErrorBanner.classList.add('hidden');
+
+      const identifier = dom.signInIdentifierInput.value.trim().toLowerCase();
+      const password = dom.signInPasswordInput.value;
+
+      const normalizedHandle = identifier.startsWith('@') ? identifier : `@${identifier}`;
+      const matchedUser = state.registeredUsers.find(
+        (u) =>
+          (u.email === identifier || u.handle.toLowerCase() === normalizedHandle) &&
+          u.password === password
+      );
+
+      if (!matchedUser) {
+        dom.signInErrorBanner.textContent = 'Invalid handle/email or password. Need an account? Click "New Account (Sign Up)" above.';
+        dom.signInErrorBanner.classList.remove('hidden');
+        return;
+      }
+
+      dom.signInForm.reset();
+      completeAuthentication(matchedUser, `Signed in as ${matchedUser.handle}`);
+    });
+
+    // Upload Modal Logic & Sample Presets
+    function renderSamplePresets() {
+      dom.samplePresetsGrid.innerHTML = SAMPLE_VIDEO_PRESETS.map((preset) => {
+        const isSelected = state.selectedPresetId === preset.id;
+        return `
+          <button
+            type="button"
+            data-preset-id="${escapeHtml(preset.id)}"
+            class="preset-btn text-left p-2.5 rounded-xl border transition ${
+              isSelected
+                ? 'bg-brand-cyan/15 border-brand-cyan text-white'
+                : 'bg-brand-dark/80 hover:bg-white/5 border-white/10 text-slate-300'
+            }"
+          >
+            <div class="text-[10px] font-bold uppercase tracking-wider text-brand-cyan">${escapeHtml(preset.badge)}</div>
+            <div class="text-xs font-bold text-white truncate mt-0.5">${escapeHtml(preset.presetLabel)}</div>
+            <div class="text-[10px] text-slate-400 truncate">Sample Clip</div>
+          </button>
+        `;
+      }).join('');
+
+      dom.samplePresetsGrid.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-preset-id');
+          const preset = SAMPLE_VIDEO_PRESETS.find((p) => p.id === id);
+          if (!preset) return;
+
+          // Clear local file selection when choosing a preset
+          if (state.uploadedObjectUrl) {
+            URL.revokeObjectURL(state.uploadedObjectUrl);
+            state.uploadedObjectUrl = null;
+          }
+          dom.videoFileInput.value = '';
+          dom.filePickerLabel.textContent = 'Choose MP4, WebM, or MOV';
+          dom.filePickerSubtext.textContent = `Preset "${preset.presetLabel}" active`;
+
+          state.selectedPresetId = preset.id;
+          dom.videoTitleInput.value = preset.title;
+          if (state.currentUser) {
+            dom.creatorHandleInput.value = state.currentUser.handle;
+          }
+          dom.videoCaptionInput.value = preset.caption;
+          dom.videoTagsInput.value = preset.tags.map((t) => `#${t}`).join(' ');
+          if (!dom.videoRegionInput.value.trim()) {
+            dom.videoRegionInput.value = state.currentUser?.region || preset.region;
+          }
+          dom.uploadFormError.classList.add('hidden');
+
+          // Show preview
+          dom.uploadPreviewVideo.src = preset.videoUrl;
+          dom.uploadPreviewVideo.classList.remove('hidden');
+          dom.uploadPreviewPlaceholder.classList.add('hidden');
+          dom.uploadPreviewVideo.play().catch(() => {});
+
+          renderSamplePresets();
+        });
+      });
+    }
+
+    function openUploadModal() {
+      // Gate uploading behind user account creation / sign-in
+      if (!state.currentUser) {
+        openAuthModal(
+          'signup',
+          true,
+          'You need an HCAKA account to upload videos. Sign up below to start broadcasting!'
+        );
+        return;
+      }
+
+      dom.uploadFormError.classList.add('hidden');
+      dom.uploadCreatorAvatar.textContent = getInitials(state.currentUser.handle);
+      dom.uploadCreatorNameDisplay.textContent = state.currentUser.displayName;
+      dom.uploadCreatorHandleSub.textContent = `${state.currentUser.handle} • ${state.currentUser.region}`;
+      dom.creatorHandleInput.value = state.currentUser.handle;
+      if (!dom.videoRegionInput.value.trim()) {
+        dom.videoRegionInput.value = state.currentUser.region;
+      }
+
+      renderSamplePresets();
+      dom.uploadModal.classList.remove('hidden');
+    }
+
+    function closeUploadModal() {
+      dom.uploadModal.classList.add('hidden');
+      dom.uploadPreviewVideo.pause();
+    }
+
+    dom.switchAccountFromUploadBtn?.addEventListener('click', () => {
+      closeUploadModal();
+      openAuthModal('signup', true, 'Create a new HCAKA account or sign in to another profile.');
+    });
+
+    dom.openUploadDesktopBtn.addEventListener('click', openUploadModal);
+    dom.openLiveStudioDesktopBtn?.addEventListener('click', openGoLiveModal);
+    dom.openUploadMobileTopBtn.addEventListener('click', () => {
+      dom.mobileTagsModal.classList.remove('hidden');
+    });
+    dom.openUploadMobileBottomBtn.addEventListener('click', openUploadModal);
+    dom.mobileTabLiveBtn?.addEventListener('click', openGoLiveModal);
+    dom.emptyOpenUploadBtn.addEventListener('click', openUploadModal);
+    dom.closeUploadModalBtn?.addEventListener('click', closeUploadModal);
+    dom.cancelUploadBtn?.addEventListener('click', closeUploadModal);
+
+    // Handle local video file picker
+    dom.videoFileInput?.addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      if (state.uploadedObjectUrl) {
+        URL.revokeObjectURL(state.uploadedObjectUrl);
+      }
+
+      const objectUrl = URL.createObjectURL(file);
+      state.uploadedObjectUrl = objectUrl;
+      state.selectedPresetId = null;
+      renderSamplePresets();
+
+      dom.filePickerLabel.textContent = file.name;
+      dom.filePickerSubtext.textContent = `${(file.size / (1024 * 1024)).toFixed(1)} MB • Local Clip Ready`;
+
+      if (!dom.videoTitleInput.value.trim()) {
+        dom.videoTitleInput.value = file.name.replace(/\.[^/.]+$/, '').replace(/[-_]+/g, ' ');
+      }
+      if (state.currentUser) {
+        dom.creatorHandleInput.value = state.currentUser.handle;
+      }
+
+      dom.uploadPreviewVideo.src = objectUrl;
+      dom.uploadPreviewVideo.classList.remove('hidden');
+      dom.uploadPreviewPlaceholder.classList.add('hidden');
+      dom.uploadPreviewVideo.play().catch(() => {});
+      dom.uploadFormError.classList.add('hidden');
+    });
+
+    // Publish uploaded video into global feed
+    dom.uploadVideoForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      if (!state.currentUser) {
+        closeUploadModal();
+        openAuthModal('signup', true, 'Please create an account first to publish your video.');
+        return;
+      }
+
+      const title = dom.videoTitleInput.value.trim();
+      const handle = state.currentUser.handle;
+      const caption = dom.videoCaptionInput.value.trim();
+      const rawTags = dom.videoTagsInput.value.trim();
+      const region = dom.videoRegionInput.value.trim() || state.currentUser.region || 'Global Community';
+
+      if (!title) {
+        dom.uploadFormError.textContent = 'Please enter a video title before publishing.';
+        dom.uploadFormError.classList.remove('hidden');
+        return;
+      }
+
+      // Determine video source: local file URL > selected preset > first sample preset fallback
+      let videoUrl = '';
+      let gradient = 'from-brand-pink via-purple-700 to-brand-cyan/70';
+      let avatarGradient = 'from-brand-pink to-brand-cyan';
+
+      if (state.uploadedObjectUrl) {
+        videoUrl = state.uploadedObjectUrl;
+      } else if (state.selectedPresetId) {
+        const chosenPreset = SAMPLE_VIDEO_PRESETS.find((p) => p.id === state.selectedPresetId);
+        if (chosenPreset) {
+          videoUrl = chosenPreset.videoUrl;
+          gradient = chosenPreset.gradient;
+          avatarGradient = chosenPreset.avatarGradient;
+        }
+      } else {
+        // If user didn't pick a file or click a preset explicitly, attach a sample preset clip automatically
+        const defaultPreset = SAMPLE_VIDEO_PRESETS[state.videos.length % SAMPLE_VIDEO_PRESETS.length];
+        videoUrl = defaultPreset.videoUrl;
+        gradient = defaultPreset.gradient;
+        avatarGradient = defaultPreset.avatarGradient;
+      }
+
+      const parsedTags = rawTags
+        ? Array.from(
+            new Set(
+              rawTags
+                .split(/[\s,]+/)
+                .map((t) => t.trim().toLowerCase().replace(/^#+/, ''))
+                .filter(Boolean)
+            )
+          ).slice(0, 5)
+        : ['global', 'newclip'];
+
+      const newVideo = {
+        id: `vid-${Date.now()}`,
+        title,
+        handle,
+        creatorName: state.currentUser.displayName,
+        region,
+        caption,
+        tags: parsedTags,
+        sound: `Original Sound — ${handle}`,
+        videoUrl,
+        gradient,
+        avatarGradient,
+        likes: 1,
+        bookmarks: 1,
+        shares: 0,
+        isGlobalUpload: true,
+        isUserUploaded: true,
+        comments: []
+      };
+
+      // Prepend so the newly uploaded clip appears right at the top of the global feed
+      state.videos.unshift(newVideo);
+      state.activeTab = 'forYou';
+      state.selectedTag = null;
+      state.activeVideoIndex = 0;
+
+      // Reset form state (keep object URL alive since it's now used by the newly created feed item)
+      state.uploadedObjectUrl = null;
+      state.selectedPresetId = null;
+      dom.uploadVideoForm.reset();
+      dom.filePickerLabel.textContent = 'Choose MP4, WebM, or MOV';
+      dom.filePickerSubtext.textContent = 'Or pick a sample clip below';
+      dom.uploadPreviewVideo.pause();
+      dom.uploadPreviewVideo.removeAttribute('src');
+      dom.uploadPreviewVideo.classList.add('hidden');
+      dom.uploadPreviewPlaceholder.classList.remove('hidden');
+
+      closeUploadModal();
+      renderFeed();
+      showToast(`Published "${newVideo.title}" to HCAKA Global Feed!`, 'emerald');
+    });
+
+    // Go LIVE Studio Logic
+    function openGoLiveModal() {
+      if (!state.currentUser) {
+        openAuthModal(
+          'signup',
+          false,
+          'Create an HCAKA account first so viewers know who is going LIVE!'
+        );
+        return;
+      }
+      dom.goLiveErrorBanner.classList.add('hidden');
+      if (!dom.liveRegionInput.value.trim()) {
+        dom.liveRegionInput.value = state.currentUser.region || 'Global Community';
+      }
+      dom.goLiveModal.classList.remove('hidden');
+    }
+
+    function closeGoLiveModal() {
+      dom.goLiveModal.classList.add('hidden');
+    }
+
+    async function attachLiveCameraIfRequested(streamId) {
+      if (!dom.liveUseCameraCheckbox?.checked) return;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return;
+
+      try {
+        const mediaStream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: 'user' },
+          audio: true
+        });
+        state.liveCameraStream = mediaStream;
+        const card = dom.videoFeedTrack.querySelector(`.video-card[data-video-id="${CSS.escape(streamId)}"]`);
+        const vidEl = card?.querySelector('.feed-video');
+        if (vidEl) {
+          vidEl.srcObject = mediaStream;
+          vidEl.muted = true;
+          vidEl.play().catch(() => {});
+        }
+      } catch (_) {
+        // Camera permission denied or unavailable; live broadcast continues with studio backdrop
+      }
+    }
+
+    function stopLiveBroadcast() {
+      if (state.liveViewerTimer) {
+        clearInterval(state.liveViewerTimer);
+        state.liveViewerTimer = null;
+      }
+      if (state.liveCameraStream) {
+        state.liveCameraStream.getTracks().forEach((track) => track.stop());
+        state.liveCameraStream = null;
+      }
+      if (state.activeLiveStream) {
+        const liveId = state.activeLiveStream.id;
+        state.videos = state.videos.filter((v) => v.id !== liveId);
+        state.activeLiveStream = null;
+        state.activeVideoIndex = 0;
+        renderFeed();
+        showToast('Your LIVE broadcast ended', 'cyan');
+      }
+    }
+
+    dom.closeLiveModalBtn?.addEventListener('click', closeGoLiveModal);
+    dom.cancelLiveBtn?.addEventListener('click', closeGoLiveModal);
+
+    dom.goLiveForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      dom.goLiveErrorBanner.classList.add('hidden');
+
+      if (!state.currentUser) {
+        closeGoLiveModal();
+        openAuthModal('signup', false, 'Create an HCAKA account to start a LIVE stream.');
+        return;
+      }
+
+      const title = dom.liveTitleInput.value.trim();
+      const rawTopic = dom.liveTopicInput.value.trim().toLowerCase().replace(/^#+/, '');
+      const region = dom.liveRegionInput.value.trim() || state.currentUser.region || 'Global Community';
+
+      if (!title) {
+        dom.goLiveErrorBanner.textContent = 'Please enter a title for your LIVE broadcast.';
+        dom.goLiveErrorBanner.classList.remove('hidden');
+        return;
+      }
+
+      // Replace any previous live broadcast by this session
+      if (state.activeLiveStream) {
+        state.videos = state.videos.filter((v) => v.id !== state.activeLiveStream.id);
+      }
+      if (state.liveViewerTimer) {
+        clearInterval(state.liveViewerTimer);
+      }
+
+      const liveItem = {
+        id: `live-${Date.now()}`,
+        title,
+        handle: state.currentUser.handle,
+        creatorName: state.currentUser.displayName,
+        region,
+        caption: `LIVE right now from ${region} on HCAKA! Drop a comment and say hi.`,
+        tags: ['live', rawTopic || 'global'],
+        sound: `LIVE Audio — ${state.currentUser.handle}`,
+        videoUrl: '',
+        gradient: 'from-rose-600 via-fuchsia-900 to-slate-950',
+        avatarGradient: 'from-rose-500 to-brand-cyan',
+        likes: 1,
+        bookmarks: 0,
+        shares: 0,
+        viewers: 14,
+        isLive: true,
+        isGlobalUpload: true,
+        comments: [
+          {
+            id: `lc-${Date.now()}`,
+            author: '@hcaka_global',
+            text: `${state.currentUser.handle} just went LIVE worldwide!`,
+            time: 'Just now'
+          }
+        ]
+      };
+
+      state.activeLiveStream = liveItem;
+      state.videos.unshift(liveItem);
+      state.activeTab = 'forYou';
+      state.selectedTag = null;
+      state.activeVideoIndex = 0;
+
+      dom.goLiveForm.reset();
+      closeGoLiveModal();
+      renderFeed();
+      await attachLiveCameraIfRequested(liveItem.id);
+
+      // Simulate live global viewers joining
+      state.liveViewerTimer = setInterval(() => {
+        if (!state.activeLiveStream) return;
+        const delta = Math.floor(Math.random() * 5) - 1;
+        state.activeLiveStream.viewers = Math.max(1, (state.activeLiveStream.viewers || 1) + delta);
+        const badge = dom.videoFeedTrack.querySelector('.live-viewer-count');
+        if (badge) {
+          badge.textContent = formatCompactNumber(state.activeLiveStream.viewers);
+        }
+      }, 3500);
+
+      showToast(`You are now LIVE on HCAKA as ${liveItem.handle}!`, 'pink');
+    });
+
+    // Initial Boot
+    renderFeed();
+  </script>
+</body>
+</html>
